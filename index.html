@@ -73,7 +73,7 @@
           <p style="animation: bwRise 1.4s cubic-bezier(.2,.8,.2,1) .15s both; margin: 0 0 clamp(14px, 2vw, 22px); font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .34em; text-transform: uppercase; color: #E1CBA5;">Ademwerk · kruiden · reiki</p>
           <h1 style="animation: bwRise 1.5s cubic-bezier(.2,.8,.2,1) .3s both; margin: 0; font-family: 'Outfit', sans-serif; font-weight: 200; font-size: clamp(32px, 5.6vw, 78px); line-height: 1; letter-spacing: .10em; text-transform: uppercase; color: #F7F1E8;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #FFD9C2; vertical-align: .27em; margin: 0 .12em;"></span>wonder</h1>
         </div>
-        <p style="animation: bwRise 1.5s cubic-bezier(.2,.8,.2,1) .5s both; flex: 1 1 100%; margin: clamp(18px, 2.5vw, 30px) 0 0; max-width: 460px; font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55; color: #D9C3B4;">Be<br>Wonder<br>Kijk<br>omhoog</p>
+        <p style="animation: bwRise 1.5s cubic-bezier(.2,.8,.2,1) .5s both; flex: 1 1 100%; margin: clamp(18px, 2.5vw, 30px) 0 0; padding-right: {{ poemRight }}; text-align: right; font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55; color: #D9C3B4;">Be<br>Wonder<br>Kijk<br>omhoog</p>
       </div>
 
     </section>
@@ -609,6 +609,7 @@ class Component extends DCLogic {
       navItemDisplay: isMobile ? 'none' : 'inline-block',
       navCtaDisplay: isMobile || window.innerWidth < 900 ? 'none' : 'inline-block',
       burgerDisplay: isMobile ? 'flex' : 'none',
+      poemRight: isMobile || window.innerWidth < 900 ? '0' : 'calc(150px + clamp(18px, 3vw, 40px))',
       menuOpen: this.state.menuOpen,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
