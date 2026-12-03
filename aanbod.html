@@ -28,6 +28,8 @@
   @media (hover: none), (max-width: 760px) { .bw-wissel .bw-b { animation: bw-fade 14s ease-in-out infinite; } }
   @keyframes bw-fade { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .bw-wissel .bw-b { animation: none; transition: none; } }
+  /* In de ontwerp-editor: de tweede foto als kleine inzet rechtsonder, zodat je beide foto's kunt verschuiven en inzoomen */
+  .bw-wissel:has(image-slot[data-editable]) .bw-b { opacity: 1 !important; animation: none !important; inset: auto 14px 14px auto; width: 42%; height: 42%; border-radius: 18px; overflow: hidden; box-shadow: 0 0 0 3px #F7F1E8, 0 8px 24px rgba(64,46,39,.35); z-index: 2; }
 </style>
 <script src="./image-slot.js"></script>
 <script src="./voorwaarden.js"></script>
@@ -154,7 +156,7 @@
       <div class="bw-wissel" style="flex: 0 1 380px; min-width: 250px; position: relative; height: clamp(300px, 44vh, 460px); border-radius: 22px 140px 22px 140px; overflow: hidden;">
         <image-slot id="ab-ademwerk" shape="rect" src="uploads/IMG-20260322-WA0069.jpg" placeholder="Ademsessie — staand"></image-slot>
         <div class="bw-b" style="position: absolute; inset: 0;">
-          <image-slot id="ab-ademwerk-schaal" shape="rect" src="uploads/IMG_20260322_163701242_HDR.jpg" placeholder="Schaal met kristal en tincturen"></image-slot>
+          <image-slot id="ab-ademwerk-joyce" shape="rect" src="uploads/ademwerk-joyce-dichtbij.jpg" placeholder="Joyce in de sessieruimte"></image-slot>
         </div>
       </div>
     </div>
