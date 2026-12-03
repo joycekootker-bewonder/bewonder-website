@@ -17,7 +17,7 @@
     ['Vergoeding door je zorgverzekering',
       'Mijn sessies worden niet vergoed door je zorgverzekering, ook niet vanuit een aanvullende verzekering.'],
     ['Afspraken verzetten of afzeggen',
-      'Een sessie verzetten of afzeggen kan kosteloos tot 24 uur van tevoren. Zeg je later af of kom je niet, dan telt de sessie als gehouden.'],
+      'Een sessie verzetten of afzeggen kan kosteloos tot 24 uur van tevoren. Zeg je later af of kom je niet, dan wordt de sessie in rekening gebracht.'],
     ['Gezondheid',
       'Mijn begeleiding is geen vervanging van medische of psychologische zorg. Neem vooraf contact met me op als een van deze punten voor jou geldt: ' +
       'zwangerschap; hartklachten of hoge bloeddruk; epilepsie of een andere niet-aangeboren hersenaandoening; ernstige ademhalingsproblemen; ' +
