@@ -25,7 +25,7 @@ PAGINAS = {
     "Ademverbond.dc.html": "ademverbond.html",
     "Contact.dc.html": "contact.html",
 }
-VASTE_BESTANDEN = ["support.js", "image-slot.js", ".image-slots.state.json"]
+VASTE_BESTANDEN = ["support.js", "image-slot.js", "voorwaarden.js", ".image-slots.state.json"]
 MAX_PX = 2000
 
 
