@@ -84,7 +84,7 @@
 
   <section style="position: relative; padding: clamp(50px, 8vh, 110px) clamp(20px, 5vw, 64px) clamp(90px, 16vh, 190px); background: #F7F1E8;">
     <div ref="{{ welkomRef }}" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: clamp(36px, 5vw, 72px);">
-      <div style="flex: 1 1 300px; display: flex; flex-direction: column;">
+      <div style="flex: 0 1 auto; display: flex; flex-direction: column;">
         <p style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.35; letter-spacing: .01em; color: #4A322A;">Breng<br>be<span style="display: inline-block; width: .1em; height: .1em; border-radius: 50%; background: #C6645F; vertical-align: .26em; margin: 0 .09em;"></span>wondering<br>op je levenspad</p>
         <p style="margin: .5em 0 0; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(24px, 2.4vw, 32px); line-height: 1.35; letter-spacing: .01em; color: #4A322A;">en zie<br>hoe wonderschoon</p>
         <div style="flex: 1 1 auto; display: flex; align-items: center; padding-top: clamp(28px, 4vw, 48px);">
@@ -378,8 +378,11 @@ class Component extends DCLogic {
       const st = this.storyRef.current;
       if (st) {
         st.style.paddingRight = '0px';
+        st.style.maxWidth = '';
         const sr = st.getBoundingClientRect();
-        st.style.paddingRight = cr && cr.width > 0 ? Math.max(0, Math.round(sr.right - cr.right)) + 'px' : '0px';
+        const pad = cr && cr.width > 0 ? Math.max(0, Math.round(sr.right - cr.right)) : 0;
+        st.style.paddingRight = pad + 'px';
+        st.style.maxWidth = (620 + pad) + 'px';
       }
     };
     this.onResize = () => {
