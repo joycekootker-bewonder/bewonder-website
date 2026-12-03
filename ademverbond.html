@@ -93,17 +93,18 @@
   </section>
 
   <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(70px, 12vh, 140px); background: #402E27;">
-    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(28px, 4vw, 48px); border-radius: 22px; border: 1px solid rgba(247,241,232,.2); background: rgba(247,241,232,.05);">
-      <div>
+    <div style="position: relative; overflow: hidden; max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(28px, 4vw, 48px) clamp(28px, 4vw, 48px) clamp(80px, 9vw, 120px); border-radius: 22px; border: 1px solid rgba(247,241,232,.2); background: rgba(247,241,232,.05);">
+      <div aria-hidden="true" style="position: absolute; left: 50%; bottom: clamp(-130px, -9vw, -78px); width: clamp(156px, 18vw, 260px); aspect-ratio: 1 / 1; transform: translateX(-50%); border-radius: 50%; background: #B9734A; opacity: .9; pointer-events: none;"></div>
+      <div style="position: relative;">
         <p style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #E1CBA5;">Data &amp; aanmelden</p>
         <h2 style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(28px, 4vw, 46px); line-height: 1; letter-spacing: -.03em; color: #F7F1E8;">Komende ademcirkels</h2>
         <p style="margin: 0; max-width: 520px; font-size: 15px; line-height: 1.75; color: #D9C3B4;">Kies een datum — je meldt je aan via Hipsy.</p>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px;">
+      <div style="position: relative; display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px;">
         <sc-for list="{{ cirkels }}" as="c" hint-placeholder-count="2">
           <a href="{{ c.href }}" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px 16px 26px; border-radius: 999px; background: #F7F1E8; color: #402E27; font-family: 'Outfit', sans-serif; transition: transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="transform: translateY(-3px); color: #402E27">
             <span style="display: flex; flex-direction: column; gap: 2px;">
-              <span style="font-size: 17px; font-weight: 400;">{{ c.label }}</span>
+              <span style="font-size: 17px; font-weight: 400;"><span aria-hidden="true" style="display: inline-block; width: 7px; height: 7px; margin-right: 10px; border-radius: 50%; background: #2E4AA0; vertical-align: .18em;"></span>{{ c.label }}</span>
               <span style="font-size: 13px; color: #83685D;">{{ c.sub }}</span>
             </span>
             <span style="font-size: 18px;">→</span>
