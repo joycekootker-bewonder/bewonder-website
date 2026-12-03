@@ -366,13 +366,13 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    // 'Be Wonder Kijk omhoog' rechts uitgelijnd: eindigt onder het tabblad Contact (op de telefoon: tegen de rechterkant).
+    // 'Be Wonder Kijk omhoog' en het verhaal eindigen allebei aan de rechterrand van de pagina.
     this.alignHeroPoem = () => {
       const box = this.heroPoemRef.current, c = this.contactRef.current;
       if (!box || !box.firstElementChild) return;
       const b = box.getBoundingClientRect();
       const cr = c ? c.getBoundingClientRect() : null;
-      const right = cr && cr.width > 0 ? b.right - cr.right : 0;
+      const right = 0; // rechts uitgelijnd tegen de rand (onder het einde van 'Plan een sessie')
       box.style.paddingRight = Math.max(0, Math.round(right)) + 'px';
       // Het verhaal (Alice) eindigt op dezelfde lijn
       const st = this.storyRef.current;
@@ -380,7 +380,7 @@ class Component extends DCLogic {
         st.style.paddingRight = '0px';
         st.style.maxWidth = '';
         const sr = st.getBoundingClientRect();
-        const pad = cr && cr.width > 0 ? Math.max(0, Math.round(sr.right - cr.right)) : 0;
+        const pad = 0;
         st.style.paddingRight = pad + 'px';
         st.style.maxWidth = (620 + pad) + 'px';
       }
