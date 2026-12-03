@@ -22,6 +22,7 @@
   ::selection { background: #C6645F; color: #F7F1E8; }
 </style>
 <script src="./image-slot.js"></script>
+<script src="./voorwaarden.js"></script>
 </helmet>
 
 <div style="position: relative; width: 100%; background: #F7F1E8; font-family: 'Open Sans', system-ui, sans-serif;">
@@ -40,17 +41,17 @@
     <div style="max-width: 1280px; margin: 0 auto;">
       <p style="margin: 0 0 16px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Aanbod</p>
       <h1 style="margin: 0 0 clamp(24px, 3.5vw, 40px); max-width: 900px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(40px, 7vw, 96px); line-height: .95; letter-spacing: -.04em; color: #4A322A;">Werken met mij</h1>
-      <p style="margin: 0; max-width: 640px; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D; text-wrap: pretty;">Altijd een traject van drie of vijf sessies. Wat we precies doen — kruiden, ademwerk, reiki of een combinatie — bepalen we samen in de intake.</p>
+      <p style="margin: 0; max-width: 640px; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D; text-wrap: pretty;">Altijd een starttraject van vijf sessies. Wat we precies doen — kruiden, ademwerk, reiki of een combinatie — bepalen we samen in de intake.</p>
     </div>
   </section>
 
-  <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(50px, 8vh, 90px);">
+  <section id="tarieven" style="padding: 0 clamp(20px, 5vw, 64px) clamp(50px, 8vh, 90px);">
     <div style="max-width: 1280px; margin: 0 auto;">
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; margin-bottom: clamp(16px, 2vw, 24px); background: rgba(74,50,42,.16); border: 1px solid rgba(74,50,42,.16); border-radius: 18px; overflow: hidden;">
         <div style="padding: clamp(20px, 2.4vw, 30px); background: #F7F1E8;">
           <p style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #A94F4B;">Eerst</p>
           <p style="margin: 0 0 10px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(21px, 2.2vw, 27px); letter-spacing: -.02em; color: #4A322A;">Intake</p>
-          <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #83685D;">Ruim de tijd om te horen wat er speelt en waar je naartoe wil.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #83685D;">Ruim de tijd om te horen wat er speelt, je vraagstuk en waar je naartoe wilt.</p>
         </div>
         <div style="padding: clamp(20px, 2.4vw, 30px); background: #F7F1E8;">
           <p style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #A94F4B;">Daarna</p>
@@ -70,17 +71,48 @@
             <span style="font-family: 'Outfit', sans-serif; font-weight: 200; font-size: clamp(36px, 3.8vw, 52px); line-height: 1; color: #F09468;">5</span>
             <span style="font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .04em; color: #F3E8DD;">sessies</span>
           </div>
-          <p style="margin: 0; font-size: 14px; line-height: 1.72; color: #D9C3B4;">De gebruikelijke start — ruimte om echt een proces te doorlopen, met alle ingangen tot je beschikking.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.72; color: #D9C3B4;">De gebruikelijke start — ruimte om echt een proces te doorlopen, met adem, kruiden en reiki tot je beschikking.</p>
+          <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(247,241,232,.18);">
+            <p style="margin: 0 0 4px; font-family: 'Outfit', sans-serif; font-weight: 400; font-size: 18px; letter-spacing: .01em; color: #F7F1E8;">€ 650</p>
+            <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #D9C3B4;">Inclusief intake en twee kruidentincturen op maat: een eerste tinctuur en een vervolgcomplex. Een extra tinctuur kost € 25.</p>
+          </div>
         </div>
-        <div style="padding: clamp(22px, 2.6vw, 32px); border-radius: 16px; background: #EFE6D6;">
+        <div style="display: flex; flex-direction: column; gap: clamp(12px, 1.4vw, 18px);">
+          <div style="padding: clamp(22px, 2.6vw, 32px); border-radius: 16px; background: #EFE6D6;">
           <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;">
             <span style="font-family: 'Outfit', sans-serif; font-weight: 200; font-size: clamp(36px, 3.8vw, 52px); line-height: 1; color: #C6645F;">3</span>
             <span style="font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .04em; color: #4A322A;">sessies</span>
           </div>
           <p style="margin: 0; font-size: 14px; line-height: 1.72; color: #83685D;">Als we elkaar al kennen, of wanneer het om ademwerk alleen gaat — zonder kruiden of reiki.</p>
+          <div style="margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(74,50,42,.16);">
+            <p style="margin: 0 0 4px; font-family: 'Outfit', sans-serif; font-weight: 400; font-size: 18px; letter-spacing: .01em; color: #4A322A;">€ 350</p>
+            <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #83685D;">Met een korte incheck bij iedere sessie.</p>
+          </div>
+        </div>
+          <div style="padding: clamp(18px, 2vw, 24px) clamp(22px, 2.6vw, 32px); border-radius: 16px; background: linear-gradient(120deg, #EFE6D6 0%, #F1DCCB 45%, #EDC7B4 100%);">
+            <p style="margin: 0 0 4px; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .04em; color: #4A322A;">Losse ademsessie <span style="margin-left: 8px; font-size: 18px; color: #A94F4B;">€ 125</span></p>
+            <p style="margin: 0; font-size: 13px; line-height: 1.6; color: #83685D;">Losse sessies, of het vervolg van 3 sessies, in overleg — alleen als ik je al ken.</p>
+          </div>
         </div>
       </div>
-      <p style="margin: 0; font-size: 14px; line-height: 1.7; color: #83685D;">Losse sessies in overleg — alleen als ik je al ken. Prijzen bespreken we in het contact vooraf.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: clamp(4px, 1vw, 10px);">
+        <button type="button" onClick="{{ openBetalen }}" style="padding: 12px 24px; border-radius: 999px; border: 1px solid rgba(74,50,42,.28); background: transparent; color: #4A322A; font-family: 'Outfit', sans-serif; font-size: 15px; cursor: pointer; transition: border-color .4s ease;" style-hover="border-color: #C6645F; color: #C6645F">Betaalwijze</button>
+      </div>
+
+      <sc-if value="{{ betalenOpen }}" hint-placeholder-val="{{ false }}">
+        <div role="dialog" aria-modal="true" aria-labelledby="betalen-titel" style="position: fixed; inset: 0; z-index: 500; display: flex; align-items: center; justify-content: center; padding: 20px;">
+          <div onClick="{{ sluitBetalen }}" style="position: absolute; inset: 0; background: rgba(64,46,39,.55); backdrop-filter: blur(4px);"></div>
+          <div style="position: relative; width: 100%; max-width: 480px; padding: clamp(26px, 4vw, 38px); border-radius: 20px; background: #F7F1E8; box-shadow: 0 30px 80px rgba(64,46,39,.35);">
+            <button type="button" onClick="{{ sluitBetalen }}" aria-label="Sluiten" style="position: absolute; top: 14px; right: 14px; width: 38px; height: 38px; border-radius: 50%; border: none; background: rgba(74,50,42,.08); color: #4A322A; font-size: 20px; line-height: 1; cursor: pointer;">×</button>
+            <p style="margin: 0 0 10px; font-family: 'Outfit', sans-serif; font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: #A94F4B;">Betaalwijze</p>
+            <h2 id="betalen-titel" style="margin: 0 0 16px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(26px, 3vw, 34px); letter-spacing: -.02em; color: #4A322A;">Betalen</h2>
+            <p style="margin: 0 0 10px; font-size: 15px; line-height: 1.7; color: #4A322A;">Alle prijzen zijn inclusief btw.</p>
+            <p style="margin: 0 0 22px; font-size: 15px; line-height: 1.7; color: #83685D;">Liever gespreid betalen? Dat kan, bijvoorbeeld in twee of drie termijnen. Neem contact met me op, dan spreken we samen af wat voor jou past.</p>
+            <p style="margin: -10px 0 22px; font-size: 14px; line-height: 1.7; color: #83685D;">Mijn sessies worden niet vergoed door je zorgverzekering, ook niet vanuit een aanvullende verzekering. Bij gespreid betalen leggen we de afspraak kort vast — lees de <a href="#voorwaarden" style="color: #A94F4B; border-bottom: 1px solid rgba(169,79,75,.4);">voorwaarden</a>.</p>
+            <a href="contact.html" style="display: inline-block; padding: 14px 26px; border-radius: 999px; background: #C6645F; color: #F7F1E8; font-family: 'Outfit', sans-serif; font-size: 15px;" style-hover="background: #A94F4B; color: #F7F1E8">Neem contact op</a>
+          </div>
+        </div>
+      </sc-if>
     </div>
   </section>
 
@@ -94,8 +126,8 @@
       <div style="flex: 1 1 400px; min-width: 280px;">
         <p style="margin: 0 0 14px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Waarmee we werken</p>
         <h2 style="margin: 0 0 clamp(20px, 2.6vw, 30px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(34px, 4.6vw, 60px); line-height: .98; letter-spacing: -.035em; color: #4A322A;">Kruiden</h2>
-        <p style="margin: 0 0 1.2em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Ik werk holistisch met de kracht van planten. Geen standaardlijstje, maar een samenstelling die past bij jouw klachten, je constitutie en de fase waarin je zit.</p>
-        <p style="margin: 0; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #83685D; text-wrap: pretty;">In een consult kijken we naar wat je lichaam nodig heeft en wat je zelf thuis kunt blijven doen — thee, tinctuur, of iets in je dagelijkse ritme. Kruiden werken traag en langdurig; ze vragen tijd en aandacht, en dat is precies de bedoeling.</p>
+        <p style="margin: 0 0 1.2em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Ik werk holistisch met de kracht van kruiden. Kruiden kunnen je tijdelijk ondersteunen om je in beweging te brengen. Geen standaardlijstje, maar een samenstelling die past bij jouw klachten, je constitutie en de fase waarin je zit. Kruiden werken traag en langdurig; ze vragen tijd en aandacht, en dat is precies de bedoeling.</p>
+        <p style="margin: 0; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #83685D; text-wrap: pretty;">In een consult kijken we naar wat je lichaam nodig heeft en wat je zelf thuis kunt blijven doen — thee, tinctuur, of iets aanpassen in je dagelijkse ritme. Ik luister graag naar je en puzzel mee naar de passende eerste stap.</p>
       </div>
     </div>
   </section>
@@ -105,8 +137,8 @@
       <div style="flex: 1 1 400px; min-width: 280px;">
         <p style="margin: 0 0 14px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Waarmee we werken</p>
         <h2 style="margin: 0 0 clamp(20px, 2.6vw, 30px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(34px, 4.6vw, 60px); line-height: .98; letter-spacing: -.035em; color: #4A322A;">Ademwerk</h2>
-        <p style="margin: 0 0 1.2em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Je adem is de snelste weg naar je zenuwstelsel. Ik werk met holotropic breathwork, pranayama en transformational breathwork — welke vorm past, hangt af van wat je zoekt: rust, inzicht, of iets wat in beweging wil komen.</p>
-        <p style="margin: 0; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #83685D; text-wrap: pretty;">1 op 1 werken we in jouw tempo en blijft er ruimte om te stoppen en te voelen. In een groep werkt de adem anders: het veld doet mee. Beide kunnen deel zijn van je traject.</p>
+        <p style="margin: 0 0 1.2em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Je adem is de snelste weg naar het reguleren van het zenuwstelsel. Daarnaast laat de adem zien waar jij jezelf, of iets van jezelf vergeten bent. Ik nodig je uit om daar weer te her<span style="display: inline-block; width: .1em; height: .1em; border-radius: 50%; background: #C6645F; vertical-align: .26em; margin: 0 .09em;"></span>inneren. Ik werk met holotropic breathwork, pranayama en transformational breathwork — welke vorm past, hangt af van wat je thema is: rust, balans, inzicht, of iets wat in beweging wil komen.</p>
+        <p style="margin: 0; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #83685D; text-wrap: pretty;">1 op 1 werken we afgestemd op jou en in jouw tempo. We werken altijd in een aaneengesloten set sessies, om je te kunnen volgen en waar nodig je kruidenreceptuur te kunnen bijsturen of aanpassen.</p>
       </div>
       <div style="flex: 0 1 380px; min-width: 250px; position: relative; height: clamp(300px, 44vh, 460px); border-radius: 22px 140px 22px 140px; overflow: hidden;">
         <image-slot id="ab-ademwerk" shape="rect" src="uploads/IMG-20260322-WA0069.jpg" placeholder="Ademsessie — staand"></image-slot>
@@ -122,8 +154,8 @@
       <div style="flex: 1 1 400px; min-width: 280px;">
         <p style="margin: 0 0 14px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Waarmee we werken</p>
         <h2 style="margin: 0 0 clamp(20px, 2.6vw, 30px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(34px, 4.6vw, 60px); line-height: .98; letter-spacing: -.035em; color: #4A322A;">Reiki</h2>
-        <p style="margin: 0 0 1.2em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Reiki is werken met energie en met de regulatie van je zenuwstelsel. Jij ligt, ik werk met mijn handen; er hoeft niets van je.</p>
-        <p style="margin: 0; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #83685D; text-wrap: pretty;">Het is de zachtste ingang van de drie en vaak de fijnste als je lang aan hebt gestaan. Rust brengen in wat gespannen staat, zodat er daarna weer iets kan bewegen.</p>
+        <p style="margin: 0 0 1.2em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Reiki is werken met energie en met de regulatie van je zenuwstelsel. Jij ligt, ik werk met mijn handen en help je naar stroming en ontspanning toe.</p>
+        <p style="margin: 0; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #83685D; text-wrap: pretty;">Rust brengen in wat gespannen staat, zodat er daarna weer iets in beweging mag komen.</p>
       </div>
     </div>
   </section>
@@ -147,6 +179,7 @@
         <a href="./" style="font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: #4A322A;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .1em;"></span>wonder</a>
         <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px;">
           <a href="https://www.instagram.com/joycekootker/" target="_blank" rel="noopener" style="color: #83685D;" style-hover="color: #C6645F">Instagram</a>
+          <a href="#voorwaarden" style="color: #83685D;" style-hover="color: #C6645F">Voorwaarden</a>
           <a href="ademverbond.html" style="color: #83685D;" style-hover="color: #C6645F">Ademverbond</a>
           <span style="color: #A08A7E;">Utrecht</span>
           <span style="color: #A08A7E;">© 2026 be·wonder</span>
@@ -158,5 +191,22 @@
 </div>
 
 </x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { betalen: false };
+  componentDidMount() {
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.betalen) this.setState({ betalen: false }); };
+    window.addEventListener('keydown', this.onKey);
+  }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKey); }
+  renderVals() {
+    return {
+      betalenOpen: this.state.betalen,
+      openBetalen: () => this.setState({ betalen: true }),
+      sluitBetalen: () => this.setState({ betalen: false })
+    };
+  }
+}
+</script>
 </body>
 </html>

@@ -30,6 +30,7 @@
   @media (prefers-reduced-motion: reduce) { * { animation-duration: .001s !important } }
 </style>
 <script src="./image-slot.js"></script>
+<script src="./voorwaarden.js"></script>
 <script src="./agenda.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -81,8 +82,8 @@
 
   <section style="position: relative; padding: clamp(50px, 8vh, 110px) clamp(20px, 5vw, 64px) clamp(90px, 16vh, 190px); background: #F7F1E8;">
     <div ref="{{ welkomRef }}" style="max-width: 880px; margin: 0 auto;">
-      <p style="margin: 0 0 .35em; font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(21px, 3vw, 38px); line-height: 1.34; letter-spacing: -.015em; color: #4A322A; text-wrap: pretty; font-style: normal;">Jouw levenspad met lichte be<span style="display: inline-block; width: .1em; height: .1em; border-radius: 50%; background: #C6645F; vertical-align: .26em; margin: 0 .09em;"></span>wondering bewandelen</p>
-      <p style="margin: 0 0 clamp(40px, 6vw, 72px); font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(21px, 3vw, 38px); line-height: 1.34; letter-spacing: -.015em; color: #4A322A; text-wrap: pretty;">en dat dan wonderschoon in te vullen</p>
+      <p style="margin: 0 0 .35em; font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(21px, 3vw, 38px); line-height: 1.34; letter-spacing: -.015em; color: #4A322A; text-wrap: pretty; font-style: normal;">Breng be ·wondering op je levenspad</p>
+      <p style="margin: 0 0 clamp(40px, 6vw, 72px); font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(21px, 3vw, 38px); line-height: 1.34; letter-spacing: -.015em; color: #4A322A; text-wrap: pretty;">en zie<br>hoe wonderschoon</p>
 
       <div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: flex-start;">
         <div style="flex: 0 0 auto; position: relative; width: 56px; height: 56px; margin-top: 0; display: flex; align-items: center; justify-content: center; cursor: default;" style-hover="opacity: 1">
@@ -90,9 +91,9 @@
           <span style="position: relative; width: 48px; height: 48px; background: radial-gradient(circle at 46% 42%, rgba(212,132,118,.88) 0%, rgba(196,112,98,.8) 10%, rgba(174,96,84,.64) 19%, rgba(152,86,72,.45) 27%, rgba(133,78,64,.28) 34%, rgba(118,72,59,.16) 40%, rgba(106,66,54,.085) 46%, rgba(97,61,50,.04) 52%, rgba(90,57,47,.015) 58%, rgba(84,53,44,.004) 64%, rgba(80,50,42,0) 72%); animation: bwCore 10s ease-in-out infinite;"></span>
         </div>
         <div style="flex: 1 1 380px; min-width: 260px;">
-          <p style="margin: 0 0 1.1em; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D;">Wat ik zo prachtig vind: de natuur bestaat tegelijk bij ritme én bij uitzondering.</p>
-          <p style="margin: 0 0 1.1em; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D;">Alice is mijn tweede naam, ‘to wonder’ past me goed. Willen we niet allemaal een stukje van wonderland?</p>
-          <p style="margin: 0; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D;">Vanuit daar werd <span style="font-style: normal;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .1em;"></span>wonder</span> geboren.</p>
+          <p style="margin: 0 0 1.1em; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D;">De natuur bestaat zowel uit ritme als uitzondering – dit vind ik te gek</p>
+          <p style="margin: 0 0 1.1em; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D;">Mijn tweede naam is Alice<br>Ik ver<span style="display: inline-block; width: .1em; height: .1em; border-radius: 50%; background: #C6645F; vertical-align: .26em; margin: 0 .09em;"></span>wonder me graag,<br>sta open voor de magie van het leven<br>Willen we niet allemaal een stukje van Wonderland?</p>
+          <p style="margin: 0; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D;">Zo werd be<span style="display: inline-block; width: .1em; height: .1em; border-radius: 50%; background: #C6645F; vertical-align: .26em; margin: 0 .09em;"></span>wonder geboren.</p>
         </div>
       </div>
     </div>
@@ -110,8 +111,8 @@
     <div style="position: absolute; bottom: -40%; left: 20%; width: 55vw; height: 55vw; border-radius: 50%; background: radial-gradient(circle, rgba(255,150,109,.18), rgba(74,50,42,0) 65%); animation: bwSwirl 34s ease-in-out infinite reverse; pointer-events: none;"></div>
     <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #4A322A 0%, rgba(74,50,42,.72) 5%, rgba(74,50,42,0) 16%, rgba(74,50,42,0) 84%, rgba(74,50,42,.72) 95%, #4A322A 100%);"></div>
     <div style="position: relative; max-width: 900px; margin: 0 auto; text-align: center;">
-      <p style="margin: 0 0 clamp(28px, 4vw, 44px); font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(19px, 2.4vw, 29px); line-height: 1.55; color: #F3E8DD; text-wrap: pretty;">Adem en kruiden ondersteunen je bij het bekijken, aankijken en verteren van jouw eigen stukken op je levenspad. Ze geven je een zetje in de rug bij het nemen van tijd en het letterlijk innemen van adem-ruimte.</p>
-      <p style="margin: 0 0 clamp(28px, 4vw, 44px); font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(19px, 2.4vw, 29px); line-height: 1.55; color: #F3E8DD; text-wrap: pretty;">Beiden helpen bij het uitdrukken van wat er bij jou in beweging wil komen. Niet enkel het fysieke, maar alle holistische lagen komen aan bod.</p>
+      <p style="margin: 0 0 clamp(28px, 4vw, 44px); font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(19px, 2.4vw, 29px); line-height: 1.55; color: #F3E8DD; text-wrap: pretty;">Adem en kruiden ondersteunen je bij het bekijken, aankijken en verteren van jouw eigen (vraag)stukken op je levenspad. Onrustig gevoel, lastig slapen, buikklachten… Wat je voelt in je lichaam vertaalt zich vaak ook naar thema’s uit je dagelijks leven. De kruiden geven je een zetje in de rug bij het nemen van tijd en het letterlijk innemen van adem-ruimte voor deze stukken.</p>
+      <p style="margin: 0 0 clamp(28px, 4vw, 44px); font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(19px, 2.4vw, 29px); line-height: 1.55; color: #F3E8DD; text-wrap: pretty;">Adem en kruiden samen helpen bij het uitdrukken van wat er bij jou in beweging wil komen. Niet enkel het fysieke, maar alle holistische lagen komen aan bod.</p>
       <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 3vw, 34px);">
         <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Fysiek</span>
         <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Mentaal</span>
@@ -131,7 +132,7 @@
           <p style="margin: 0 0 14px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Aanbod</p>
           <h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(36px, 5.4vw, 72px); line-height: .95; letter-spacing: -.035em; color: #4A322A;">Werken met mij</h2>
         </div>
-        <p style="margin: 0; max-width: 400px; font-size: 15px; line-height: 1.75; color: #83685D;">In welk ritme kom jij tot rust, en waar zitten voor jou de uitzonderingen? De antwoorden zitten al in jou. Ik help je ze te vinden.</p>
+        <p style="margin: 0; max-width: 400px; font-size: 15px; line-height: 1.75; color: #83685D;">In welk ritme kom jij tot rust, en waar zitten voor jou de uitzonderingen? De antwoorden heb je al bij je. Ik help je op de route.</p>
       </div>
 
       <div ref="{{ padRef }}" style="position: relative; margin-bottom: clamp(30px, 4vw, 50px);">
@@ -140,7 +141,7 @@
           <div>
             <span data-step="1" style="display: block; width: 44px; height: 44px; margin: -8px 0 10px -9px; background: radial-gradient(circle at 46% 42%, rgba(184,112,96,.9) 0%, rgba(168,100,85,.8) 10%, rgba(150,89,74,.62) 19%, rgba(132,80,66,.43) 27%, rgba(117,73,59,.27) 34%, rgba(105,67,54,.15) 40%, rgba(96,61,50,.08) 46%, rgba(89,57,46,.036) 52%, rgba(84,53,43,.013) 58%, rgba(80,50,41,.003) 64%, rgba(76,48,39,0) 72%); opacity: 0; transform: scale(.9);"></span>
             <p style="margin: 0 0 10px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(23px, 2.5vw, 31px); letter-spacing: -.025em; color: #4A322A;">Intake</p>
-            <p style="margin: 0; font-size: 14px; line-height: 1.75; color: #83685D;">Ruim de tijd om te horen wat er speelt en waar je naartoe wil.</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.75; color: #83685D;">Ruim de tijd om te horen wat er speelt, je vraagstuk en waar je naartoe wilt.</p>
           </div>
           <div>
             <span data-step="2" style="display: block; width: 44px; height: 44px; margin: -8px 0 10px -9px; background: radial-gradient(circle at 46% 42%, rgba(198,118,102,.9) 0%, rgba(182,104,92,.8) 10%, rgba(164,92,82,.62) 19%, rgba(144,84,72,.43) 27%, rgba(126,77,63,.27) 34%, rgba(111,70,57,.15) 40%, rgba(100,64,52,.08) 46%, rgba(92,59,48,.036) 52%, rgba(86,55,45,.013) 58%, rgba(81,52,42,.003) 64%, rgba(77,49,40,0) 72%); opacity: 0; transform: scale(.9);"></span>
@@ -161,7 +162,7 @@
             <span style="font-family: 'Outfit', sans-serif; font-weight: 200; font-size: clamp(36px, 3.8vw, 52px); line-height: 1; color: #F09468;">5</span>
             <span style="font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .04em; color: #F3E8DD;">sessies</span>
           </div>
-          <p style="margin: 0; font-size: 14px; line-height: 1.72; color: #D9C3B4;">De gebruikelijke start — ruimte om echt een proces te doorlopen, met alle ingangen tot je beschikking.</p>
+          <p style="margin: 0; font-size: 14px; line-height: 1.72; color: #D9C3B4;">De gebruikelijke start — ruimte om echt een proces te doorlopen, met adem, kruiden en reiki tot je beschikking.</p>
         </div>
         <div style="padding: clamp(22px, 2.6vw, 32px); border-radius: 16px; background: #EFE6D6;">
           <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;">
@@ -214,10 +215,10 @@
           <p style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #E1CBA5;">Aankomend</p>
           <h2 style="margin: 0; max-width: 780px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(32px, 5vw, 66px); line-height: .98; letter-spacing: -.035em; color: #F7F1E8;">Adem &amp; kruiden workshop</h2>
         </div>
-        <p style="margin: 0; max-width: 330px; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.55; color: #D9C3B4;">Een plantenreis met kruiden, adem voor integratie.</p>
+        <p style="margin: 0; max-width: 330px; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.55; color: #D9C3B4;">Een kruidenreis – ik leer je verbinding maken met de plant en de thema’s die deze jou laat zien. Met adem voor integratie.</p>
       </div>
 
-      <p style="margin: 0 0 clamp(24px, 3vw, 34px); font-size: 15px; line-height: 1.7; color: #D9C3B4;">Losse dagen — je kunt gewoon aanschuiven.</p>
+      <p style="margin: 0 0 clamp(24px, 3vw, 34px); font-size: 15px; line-height: 1.7; color: #D9C3B4;">Losse middagen — je kunt zonder voorkennis of ervaring meedoen.</p>
 
       <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(12px, 1.4vw, 18px);">
         <sc-for list="{{ events }}" as="ev" hint-placeholder-count="2">
@@ -249,8 +250,8 @@
       <div style="flex: 1 1 340px; min-width: 280px;">
         <p style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Over mij</p>
         <h2 style="margin: 0 0 clamp(18px, 2.2vw, 26px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(30px, 3.8vw, 50px); line-height: 1; letter-spacing: -.03em; color: #4A322A;">Joyce Kootker</h2>
-        <p style="margin: 0 0 1.2em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Ik werk met de adem en kruiden. Ik heb een achtergrond als neurowetenschapper en werk vanuit de eeuwenoude wijsheid uit ademwerk, energie, natuurgeneeskunde en kruidenleer.</p>
-        <p style="margin: 0 0 clamp(22px, 3vw, 30px); font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #83685D; text-wrap: pretty;">Mijn aanpak: wanneer jij een ja voelt, begeleid ik je om weer in contact te komen met jezelf, te reguleren. Ik reik je tools aan om zonder mij zelf weer verder te kunnen.</p>
+        <p style="margin: 0 0 1.2em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Ik werk met de adem en kruiden. Ik zet mijn nieuwsgierigheid en creativiteit in de puzzel van jouw vraagstuk. Met be<span style="display: inline-block; width: .1em; height: .1em; border-radius: 50%; background: #C6645F; vertical-align: .26em; margin: 0 .09em;"></span>wonder werk ik vanuit de eeuwenoude wijsheid uit ademwerk, energie, natuurgeneeskunde en kruidenleer.</p>
+        <p style="margin: 0 0 clamp(22px, 3vw, 30px); font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #83685D; text-wrap: pretty;">Mijn aanpak: wanneer jij een ja voelt, begeleid ik je om weer in contact te komen met jezelf, te reguleren. Ik reik je tools aan om zonder mij zelf weer verder te kunnen. Waar je zelf verantwoordelijkheid kan nemen en niet afhankelijk raakt.</p>
 
         <div style="display: flex; flex-wrap: wrap; gap: 12px;">
           <a href="over-mij.html" style="padding: 15px 30px; border-radius: 999px; border: 1px solid rgba(74,50,42,.28); color: #4A322A; font-family: 'Outfit', sans-serif; font-size: 15px; transition: border-color .4s ease;" style-hover="border-color: #C6645F; color: #C6645F">Meer over mij</a>
@@ -299,6 +300,7 @@
         <a href="#top" style="font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: #4A322A;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .1em;"></span>wonder</a>
         <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px;">
           <a href="https://www.instagram.com/joycekootker/" target="_blank" rel="noopener" style="color: #83685D;" style-hover="color: #C6645F">Instagram</a>
+          <a href="#voorwaarden" style="color: #83685D;" style-hover="color: #C6645F">Voorwaarden</a>
           <a href="ademverbond.html" style="color: #83685D;" style-hover="color: #C6645F">Ademverbond</a>
           <span style="color: #A08A7E;">Utrecht</span>
           <span style="color: #A08A7E;">© 2026 be·wonder</span>
@@ -314,15 +316,15 @@
 const CARDS = [
   { title: 'Kruiden', slotId: 'bw-card-kruiden', slotHint: 'Foto kruiden / planten — staand',
     src: 'uploads/IMG_20260618_142340968_HDR.jpg', href: 'aanbod.html#kruiden',
-    body: 'Holistisch werken met de kracht van planten, afgestemd op wat jij nodig hebt.',
+    body: "Holistisch werken met de kracht van planten, afgestemd op wat jij nodig hebt. Bijvoorbeeld met thee of tincturen samengesteld voor jou.",
     tags: ['Consult', 'Op maat'] },
   { title: 'Ademwerk', slotId: 'bw-card-adem', slotHint: 'Foto ademsessie — staand',
     src: 'uploads/IMG-20260322-WA0069.jpg', href: 'aanbod.html#ademwerk',
-    body: 'Holotropic breathwork, pranayama en transformational breathwork — 1 op 1 of in een groep.',
+    body: "Verschillende soorten ademwerk — 1 op 1 of in een groep.",
     tags: ['1 op 1', 'Groep'] },
   { title: 'Reiki', slotId: 'bw-card-energie', slotHint: 'Foto reiki / altaar — staand',
     src: 'uploads/IMG_20260322_163701242_HDR.jpg', href: 'aanbod.html#reiki',
-    body: 'Reiki en regulatie van het zenuwstelsel. Rust brengen in wat gespannen staat.',
+    body: "Rust en stroming brengen in een lichaam dat je signalen geeft, ‘stokt’ of op spanning staat.",
     tags: ['1 op 1', 'Zenuwstelsel'] }
 ];
 
