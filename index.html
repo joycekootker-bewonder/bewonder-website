@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>be·wonder — Joyce Kootker | Ademwerk, kruiden &amp; reiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&amp;family=Open+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&amp;display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #F7F1E8; color: #4A322A; font-family: 'Open Sans', system-ui, sans-serif; overflow-x: hidden; }
+  * { box-sizing: border-box; }
+  a { color: #A94F4B; text-decoration: none; }
+  a:hover { color: #C6645F; }
+  ::selection { background: #C6645F; color: #F7F1E8; }
+  @keyframes bwBreathe { 0%,100% { transform: scale(1); opacity: .55 } 45% { transform: scale(1.22); opacity: .9 } }
+  @keyframes bwCue { 0% { transform: translateY(-8px); opacity: 0 } 40% { opacity: 1 } 100% { transform: translateY(14px); opacity: 0 } }
+  @keyframes bwDrift { 0%,100% { transform: translate3d(0,0,0) } 50% { transform: translate3d(0,-14px,0) } }
+  @keyframes bwRise { from { transform: translateY(42px) } to { transform: translateY(0) } }
+  @keyframes bwSwirl { 0%,100% { transform: translate3d(-6%,4%,0) scale(1) } 33% { transform: translate3d(8%,-6%,0) scale(1.18) } 66% { transform: translate3d(-4%,-2%,0) scale(.95) } }
+  @keyframes bwCore { 0%, 100% { transform: scale(.9); filter: brightness(.95) saturate(1) } 40% { transform: scale(1.28); filter: brightness(1.4) saturate(1.2) } }
+  @keyframes bwHalo { 0%, 100% { transform: scale(.7); filter: brightness(.92) } 40% { transform: scale(1.5); filter: brightness(1.45) } }
+  @media (prefers-reduced-motion: reduce) { * { animation-duration: .001s !important } }
+</style>
+<script src="./image-slot.js"></script>
+<script src="./agenda.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</helmet>
+
+<div style="position: relative; width: 100%; background: #F7F1E8; font-family: 'Open Sans', system-ui, sans-serif;">
+
+  <header style="position: fixed; top: 0; left: 0; right: 0; z-index: 120; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: {{ headerPad }} clamp(20px, 5vw, 64px); background: {{ headerBg }}; backdrop-filter: {{ headerBlur }}; border-bottom: 1px solid {{ headerBorder }}; transition: background .5s ease, padding .5s ease, border-color .5s ease;">
+    <a href="#top" style="font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(15px, 1.5vw, 18px); letter-spacing: .16em; text-transform: uppercase; color: {{ navColor }}; transition: color .5s ease;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .1em;"></span>wonder</a>
+
+    <nav style="display: flex; align-items: center; gap: clamp(18px, 3vw, 40px);">
+      <a href="#aanbod" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }}; transition: opacity .3s ease;" style-hover="opacity: .6">Aanbod</a>
+      <a href="#over-mij" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Over mij</a>
+      <a href="ademverbond.html" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Ademverbond</a>
+      <a href="#contact" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Contact</a>
+      <a href="#contact" style="display: {{ navCtaDisplay }}; padding: 11px 22px; border-radius: 999px; background: #C6645F; color: #F7F1E8; font-family: 'Outfit', sans-serif; font-size: 14px; letter-spacing: .02em; transition: transform .4s cubic-bezier(.2,.8,.2,1), background .4s ease;" style-hover="transform: translateY(-2px); background: #A94F4B; color: #F7F1E8">Plan een sessie</a>
+      <button onClick="{{ toggleMenu }}" aria-label="Menu" style="display: {{ burgerDisplay }}; flex-direction: column; gap: 5px; padding: 10px; border: 0; background: transparent; cursor: pointer;">
+        <span style="display: block; width: 24px; height: 1.5px; background: {{ navColor }};"></span>
+        <span style="display: block; width: 24px; height: 1.5px; background: {{ navColor }};"></span>
+      </button>
+    </nav>
+  </header>
+
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position: fixed; inset: 0; z-index: 130; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 32px; background: #4A322A;">
+      <button onClick="{{ toggleMenu }}" aria-label="Sluiten" style="position: absolute; top: 24px; right: 24px; border: 0; background: transparent; color: #F3E8DD; font-size: 30px; line-height: 1; cursor: pointer;">×</button>
+      <a href="#aanbod" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #F3E8DD; padding: 10px 0;">Aanbod</a>
+      <a href="#over-mij" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #F3E8DD; padding: 10px 0;">Over mij</a>
+      <a href="ademverbond.html" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #F3E8DD; padding: 10px 0;">Ademverbond</a>
+      <a href="#contact" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #C6645F; padding: 10px 0;">Contact</a>
+    </div>
+  </sc-if>
+
+  <section id="top" style="position: relative; min-height: 56svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: #402E27;">
+      <canvas ref="{{ canvasRef }}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
+      <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(64,46,39,.5) 0%, rgba(64,46,39,0) 35%, rgba(64,46,39,.55) 82%, rgba(64,46,39,.9) 95%, #402E27 100%); pointer-events: none;"></div>
+
+      <div style="position: relative; padding: clamp(120px, 16vh, 190px) clamp(20px, 5vw, 64px) clamp(40px, 6vh, 64px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px;">
+        <div style="max-width: 900px;">
+          <p style="animation: bwRise 1.4s cubic-bezier(.2,.8,.2,1) .15s both; margin: 0 0 clamp(14px, 2vw, 22px); font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .34em; text-transform: uppercase; color: #E1CBA5;">Ademwerk · kruiden · reiki</p>
+          <h1 style="animation: bwRise 1.5s cubic-bezier(.2,.8,.2,1) .3s both; margin: 0; font-family: 'Outfit', sans-serif; font-weight: 200; font-size: clamp(32px, 5.6vw, 78px); line-height: 1; letter-spacing: .10em; text-transform: uppercase; color: #F7F1E8;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #FFD9C2; vertical-align: .27em; margin: 0 .12em;"></span>wonder</h1>
+        </div>
+        <p style="animation: bwRise 1.5s cubic-bezier(.2,.8,.2,1) .5s both; flex: 1 1 100%; margin: clamp(18px, 2.5vw, 30px) 0 0; max-width: 460px; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55; color: #D9C3B4;">Kijk omhoog</p>
+      </div>
+
+    </section>
+
+  <div style="height: clamp(150px, 20vw, 300px); background: linear-gradient(to bottom, #402E27 0%, #47342C 14%, #543E34 28%, #614438 42%, #83614F 55%, #A5836C 66%, #C2A48D 76%, #D9C1AB 85%, #EADCCB 92%, #F3EBDF 97%, #F7F1E8 100%);"></div>
+
+  <section style="position: relative; padding: clamp(50px, 8vh, 110px) clamp(20px, 5vw, 64px) clamp(90px, 16vh, 190px); background: #F7F1E8;">
+    <div ref="{{ welkomRef }}" style="max-width: 880px; margin: 0 auto;">
+      <p style="margin: 0 0 .35em; font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(21px, 3vw, 38px); line-height: 1.34; letter-spacing: -.015em; color: #4A322A; text-wrap: pretty; font-style: normal;">Jouw levenspad met lichte be<span style="display: inline-block; width: .1em; height: .1em; border-radius: 50%; background: #C6645F; vertical-align: .26em; margin: 0 .09em;"></span>wondering bewandelen</p>
+      <p style="margin: 0 0 clamp(40px, 6vw, 72px); font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(21px, 3vw, 38px); line-height: 1.34; letter-spacing: -.015em; color: #4A322A; text-wrap: pretty;">en dat dan wonderschoon in te vullen</p>
+
+      <div style="display: flex; flex-wrap: wrap; gap: clamp(32px, 5vw, 64px); align-items: flex-start;">
+        <div style="flex: 0 0 auto; position: relative; width: 56px; height: 56px; margin-top: 0; display: flex; align-items: center; justify-content: center; cursor: default;" style-hover="opacity: 1">
+          <span style="position: absolute; width: 72px; height: 72px; background: radial-gradient(circle, rgba(150,92,76,.30) 0%, rgba(140,84,70,.22) 14%, rgba(128,76,64,.15) 26%, rgba(116,70,58,.09) 36%, rgba(104,64,53,.05) 44%, rgba(96,60,50,.022) 52%, rgba(90,56,47,.008) 60%, rgba(84,52,44,0) 70%); animation: bwHalo 10s ease-in-out infinite;"></span>
+          <span style="position: relative; width: 48px; height: 48px; background: radial-gradient(circle at 46% 42%, rgba(212,132,118,.88) 0%, rgba(196,112,98,.8) 10%, rgba(174,96,84,.64) 19%, rgba(152,86,72,.45) 27%, rgba(133,78,64,.28) 34%, rgba(118,72,59,.16) 40%, rgba(106,66,54,.085) 46%, rgba(97,61,50,.04) 52%, rgba(90,57,47,.015) 58%, rgba(84,53,44,.004) 64%, rgba(80,50,42,0) 72%); animation: bwCore 10s ease-in-out infinite;"></span>
+        </div>
+        <div style="flex: 1 1 380px; min-width: 260px;">
+          <p style="margin: 0 0 1.1em; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D;">Wat ik zo prachtig vind: de natuur bestaat tegelijk bij ritme én bij uitzondering.</p>
+          <p style="margin: 0 0 1.1em; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D;">Alice is mijn tweede naam, ‘to wonder’ past me goed. Willen we niet allemaal een stukje van wonderland?</p>
+          <p style="margin: 0; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D;">Vanuit daar werd <span style="font-style: normal;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .1em;"></span>wonder</span> geboren.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="position: relative; height: clamp(320px, 62vh, 620px); background: #4A322A; overflow: hidden;">
+    <div style="position: absolute; inset: 0;">
+      <image-slot id="bw-band-bos" shape="rect" src="uploads/IMG_20250218_125417059_HDR.jpg" placeholder="Bospad — liggend, breed"></image-slot>
+    </div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #F7F1E8 0%, rgba(247,241,232,.72) 6%, rgba(247,241,232,.30) 14%, rgba(64,46,39,.12) 34%, rgba(64,46,39,.24) 58%, rgba(74,50,42,.72) 84%, rgba(74,50,42,.94) 94%, #4A322A 100%);"></div>
+  </section>
+
+  <section style="position: relative; padding: clamp(80px, 13vh, 150px) clamp(20px, 5vw, 64px); background: #4A322A; color: #F3E8DD; overflow: hidden;">
+    <div style="position: absolute; top: -30%; left: 50%; width: 70vw; height: 70vw; margin-left: -35vw; border-radius: 50%; background: radial-gradient(circle, rgba(236,105,93,.30), rgba(74,50,42,0) 68%); animation: bwSwirl 26s ease-in-out infinite; pointer-events: none;"></div>
+    <div style="position: absolute; bottom: -40%; left: 20%; width: 55vw; height: 55vw; border-radius: 50%; background: radial-gradient(circle, rgba(255,150,109,.18), rgba(74,50,42,0) 65%); animation: bwSwirl 34s ease-in-out infinite reverse; pointer-events: none;"></div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #4A322A 0%, rgba(74,50,42,.72) 5%, rgba(74,50,42,0) 16%, rgba(74,50,42,0) 84%, rgba(74,50,42,.72) 95%, #4A322A 100%);"></div>
+    <div style="position: relative; max-width: 900px; margin: 0 auto; text-align: center;">
+      <p style="margin: 0 0 clamp(28px, 4vw, 44px); font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(19px, 2.4vw, 29px); line-height: 1.55; color: #F3E8DD; text-wrap: pretty;">Adem en kruiden ondersteunen je bij het bekijken, aankijken en verteren van jouw eigen stukken op je levenspad. Ze geven je een zetje in de rug bij het nemen van tijd en het letterlijk innemen van adem-ruimte.</p>
+      <p style="margin: 0 0 clamp(28px, 4vw, 44px); font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(19px, 2.4vw, 29px); line-height: 1.55; color: #F3E8DD; text-wrap: pretty;">Beiden helpen bij het uitdrukken van wat er bij jou in beweging wil komen. Niet enkel het fysieke, maar alle holistische lagen komen aan bod.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 3vw, 34px);">
+        <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Fysiek</span>
+        <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Mentaal</span>
+        <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Emotioneel</span>
+        <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Energetisch</span>
+        <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Spiritueel</span>
+      </div>
+    </div>
+  </section>
+
+  <div style="height: clamp(150px, 20vw, 300px); background: linear-gradient(to bottom, #4A322A 0%, #52392F 12%, #614438 24%, #755443 36%, #8E6A55 48%, #A9856D 60%, #C3A189 71%, #D8BCA6 80%, #E8D5C2 88%, #F2E8DA 95%, #F7F1E8 100%);"></div>
+
+  <section id="aanbod" style="padding: clamp(50px, 8vh, 110px) clamp(20px, 5vw, 64px) clamp(90px, 16vh, 180px); background: #F7F1E8;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: clamp(26px, 3.5vw, 40px);">
+        <div>
+          <p style="margin: 0 0 14px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Aanbod</p>
+          <h2 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(36px, 5.4vw, 72px); line-height: .95; letter-spacing: -.035em; color: #4A322A;">Werken met mij</h2>
+        </div>
+        <p style="margin: 0; max-width: 400px; font-size: 15px; line-height: 1.75; color: #83685D;">In welk ritme kom jij tot rust, en waar zitten voor jou de uitzonderingen? De antwoorden zitten al in jou. Ik help je ze te vinden.</p>
+      </div>
+
+      <div ref="{{ padRef }}" style="position: relative; margin-bottom: clamp(30px, 4vw, 50px);">
+        <div style="position: absolute; left: -4%; right: -4%; top: -18px; height: 62px; filter: blur(13px); background: linear-gradient(to right, rgba(226,124,136,0) 0%, rgba(226,124,136,.16) 16%, rgba(255,199,138,.30) 50%, rgba(226,124,136,.16) 84%, rgba(226,124,136,0) 100%); pointer-events: none;"></div>
+        <div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: clamp(26px, 4vw, 60px);">
+          <div>
+            <span data-step="1" style="display: block; width: 44px; height: 44px; margin: -8px 0 10px -9px; background: radial-gradient(circle at 46% 42%, rgba(184,112,96,.9) 0%, rgba(168,100,85,.8) 10%, rgba(150,89,74,.62) 19%, rgba(132,80,66,.43) 27%, rgba(117,73,59,.27) 34%, rgba(105,67,54,.15) 40%, rgba(96,61,50,.08) 46%, rgba(89,57,46,.036) 52%, rgba(84,53,43,.013) 58%, rgba(80,50,41,.003) 64%, rgba(76,48,39,0) 72%); opacity: 0; transform: scale(.9);"></span>
+            <p style="margin: 0 0 10px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(23px, 2.5vw, 31px); letter-spacing: -.025em; color: #4A322A;">Intake</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.75; color: #83685D;">Ruim de tijd om te horen wat er speelt en waar je naartoe wil.</p>
+          </div>
+          <div>
+            <span data-step="2" style="display: block; width: 44px; height: 44px; margin: -8px 0 10px -9px; background: radial-gradient(circle at 46% 42%, rgba(198,118,102,.9) 0%, rgba(182,104,92,.8) 10%, rgba(164,92,82,.62) 19%, rgba(144,84,72,.43) 27%, rgba(126,77,63,.27) 34%, rgba(111,70,57,.15) 40%, rgba(100,64,52,.08) 46%, rgba(92,59,48,.036) 52%, rgba(86,55,45,.013) 58%, rgba(81,52,42,.003) 64%, rgba(77,49,40,0) 72%); opacity: 0; transform: scale(.9);"></span>
+            <p style="margin: 0 0 10px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(23px, 2.5vw, 31px); letter-spacing: -.025em; color: #4A322A;">De sessies</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.75; color: #83685D;">Ademwerk, reiki, kruidenconsulten — of een combinatie die bij jou past.</p>
+          </div>
+          <div>
+            <span data-step="3" style="display: block; width: 44px; height: 44px; margin: -8px 0 10px -9px; background: radial-gradient(circle at 46% 42%, rgba(206,122,106,.9) 0%, rgba(192,108,95,.8) 10%, rgba(174,95,84,.62) 19%, rgba(152,86,73,.43) 27%, rgba(132,79,64,.27) 34%, rgba(115,72,58,.15) 40%, rgba(103,65,53,.08) 46%, rgba(94,60,49,.036) 52%, rgba(87,56,45,.013) 58%, rgba(82,52,42,.003) 64%, rgba(78,50,40,0) 72%); opacity: 0; transform: scale(.9);"></span>
+            <p style="margin: 0 0 10px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(23px, 2.5vw, 31px); letter-spacing: -.025em; color: #4A322A;">Zelf verder</p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.75; color: #83685D;">Je gaat weg met tools om zonder mij verder te kunnen.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(12px, 1.4vw, 18px); margin-bottom: 12px;">
+        <div style="padding: clamp(22px, 2.6vw, 32px); border-radius: 16px; background: #4A322A;">
+          <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;">
+            <span style="font-family: 'Outfit', sans-serif; font-weight: 200; font-size: clamp(36px, 3.8vw, 52px); line-height: 1; color: #F09468;">5</span>
+            <span style="font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .04em; color: #F3E8DD;">sessies</span>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 1.72; color: #D9C3B4;">De gebruikelijke start — ruimte om echt een proces te doorlopen, met alle ingangen tot je beschikking.</p>
+        </div>
+        <div style="padding: clamp(22px, 2.6vw, 32px); border-radius: 16px; background: #EFE6D6;">
+          <div style="display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px;">
+            <span style="font-family: 'Outfit', sans-serif; font-weight: 200; font-size: clamp(36px, 3.8vw, 52px); line-height: 1; color: #C6645F;">3</span>
+            <span style="font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .04em; color: #4A322A;">sessies</span>
+          </div>
+          <p style="margin: 0; font-size: 14px; line-height: 1.72; color: #83685D;">Als we elkaar al kennen, of wanneer het om ademwerk alleen gaat — zonder kruiden of reiki.</p>
+        </div>
+      </div>
+      <p style="margin: 0 0 clamp(30px, 4vw, 46px); font-size: 14px; line-height: 1.7; color: #83685D; font-weight: 200; font-style: italic">Losse sessies in overleg — alleen wanneer we al eerder samen werkten.</p>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 14px; margin-bottom: clamp(16px, 2vw, 22px);">
+        <h3 style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(22px, 2.4vw, 30px); letter-spacing: -.025em; color: #4A322A; font-style: normal; text-decoration-line: none">Ik gebruik in de sessies, in overleg met jou:</h3>
+        <a href="aanbod.html" style="font-size: 14px; color: #A94F4B; border-bottom: 1px solid rgba(169,79,75,.4);" style-hover="color: #C6645F; border-color: #C6645F">Bekijk het volledige aanbod →</a>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: clamp(12px, 1.4vw, 18px);">
+        <sc-for list="{{ cards }}" as="card" hint-placeholder-count="4">
+          <article onClick="{{ card.toggle }}" onMouseEnter="{{ card.open }}" onMouseLeave="{{ card.close }}" style="position: relative; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(230px, 27vh, 300px); padding: clamp(20px, 2.2vw, 28px); border-radius: 26px; overflow: hidden; cursor: pointer; background: #EFE6D6;">
+            <div style="position: absolute; inset: 0; filter: blur(1px) saturate(.9); transform: scale(1.03);">
+              <image-slot id="{{ card.slotId }}" shape="rect" src="{{ card.src }}" placeholder="{{ card.slotHint }}"></image-slot>
+            </div>
+            <div style="position: absolute; inset: -30%; pointer-events: none; background: radial-gradient(circle at 30% 70%, rgba(198,100,95,.55), rgba(64,46,39,0) 62%); animation: bwSwirl 22s ease-in-out infinite; mix-blend-mode: screen; opacity: .75;"></div>
+            <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(30,19,15,.94) 0%, rgba(35,22,18,.6) 42%, rgba(64,46,39,.2) 100%);"></div>
+            <div style="position: relative; pointer-events: none;">
+              <h3 data-reveal-title="1" style="margin: 0; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(25px, 2.6vw, 33px); letter-spacing: -.015em; color: #F7F1E8;">{{ card.title }}</h3>
+              <div data-reveal="1" style="overflow: hidden; height: 0; opacity: 0;">
+                <p style="margin: 14px 0 0; font-size: 15px; line-height: 1.72; color: #D9C3B4; text-wrap: pretty;">{{ card.body }}</p>
+                <a href="{{ card.href }}" style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; pointer-events: auto; font-family: 'Outfit', sans-serif; font-size: 14px; letter-spacing: .02em; color: #F7F1E8; border-bottom: 1px solid rgba(247,241,232,.4);" style-hover="color: #FFD9C2; border-color: #FFD9C2">Lees meer <span style="font-size: 13px;">→</span></a>
+              </div>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <div style="height: clamp(110px, 15vw, 200px); background: linear-gradient(to bottom, #F7F1E8 0%, #EFE3D2 14%, #DCC9B4 28%, #BFA48D 42%, #9C7C67 56%, #765645 70%, #5C453A 82%, #4A362E 92%, #402E27 100%);"></div>
+
+  <section id="events" style="position: relative; padding: clamp(60px, 9vh, 120px) clamp(20px, 5vw, 64px); background: #402E27; overflow: hidden;">
+    <div style="position: absolute; inset: 0; opacity: .56;">
+      <image-slot id="bw-events-bg" shape="rect" src="uploads/IMG-20260322-WA0069-9f48a761.jpg" placeholder="Uitsnede workshopopstelling"></image-slot>
+    </div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, rgba(64,46,39,.92) 0%, rgba(64,46,39,.7) 55%, rgba(64,46,39,.55) 100%);"></div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #402E27 0%, rgba(64,46,39,.7) 7%, rgba(64,46,39,0) 22%, rgba(64,46,39,0) 78%, rgba(64,46,39,.7) 93%, #402E27 100%);"></div>
+
+    <div style="position: relative; max-width: 1280px; margin: 0 auto;">
+      <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 22px; margin-bottom: clamp(26px, 3.5vw, 40px);">
+        <div>
+          <p style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #E1CBA5;">Aankomend</p>
+          <h2 style="margin: 0; max-width: 780px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(32px, 5vw, 66px); line-height: .98; letter-spacing: -.035em; color: #F7F1E8;">Adem &amp; kruiden workshop</h2>
+        </div>
+        <p style="margin: 0; max-width: 330px; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(16px, 1.7vw, 20px); line-height: 1.55; color: #D9C3B4;">Een plantenreis met kruiden, adem voor integratie.</p>
+      </div>
+
+      <p style="margin: 0 0 clamp(24px, 3vw, 34px); font-size: 15px; line-height: 1.7; color: #D9C3B4;">Losse dagen — je kunt gewoon aanschuiven.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(12px, 1.4vw, 18px);">
+        <sc-for list="{{ events }}" as="ev" hint-placeholder-count="2">
+          <a href="{{ ev.href }}" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: clamp(22px, 2.6vw, 32px); border-radius: 16px; border: 1px solid rgba(247,241,232,.2); background: rgba(247,241,232,.05); transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .5s ease;" style-hover="transform: translateY(-4px); border-color: rgba(240,148,104,.6); color: #F7F1E8">
+            <div>
+              <p style="margin: 0 0 8px; font-family: 'Outfit', sans-serif; font-size: 11px; letter-spacing: .24em; text-transform: uppercase; color: #F09468;">{{ ev.date }}</p>
+              <p style="margin: 0 0 6px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(21px, 2.2vw, 28px); letter-spacing: -.02em; color: #F7F1E8;">{{ ev.title }}</p>
+              <p style="margin: 0; font-size: 14px; color: #D9C3B4;">{{ ev.spots }}</p>
+            </div>
+            <span style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: #F7F1E8; color: #402E27; font-size: 19px;">→</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <div style="height: clamp(110px, 15vw, 200px); background: linear-gradient(to bottom, #402E27 0%, #4A362E 9%, #5B453A 19%, #6B4E41 30%, #8A6A57 41%, #A6866F 52%, #BFA089 63%, #D4B9A3 74%, #E3CDB9 84%, #EBDBC9 93%, #EFE6D6 100%);"></div>
+
+  <section id="over-mij" style="padding: clamp(30px, 4.5vh, 70px) clamp(20px, 5vw, 64px) clamp(60px, 10vh, 120px); background: #EFE6D6;">
+    <div style="max-width: 1100px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: clamp(26px, 3.5vw, 52px);">
+      <div style="flex: 0 1 290px; min-width: 220px; max-width: 310px; position: relative;">
+        <div style="position: relative; height: clamp(300px, 40vh, 410px); border-radius: 120px 20px 120px 20px; overflow: hidden;">
+          <image-slot id="bw-portret" shape="rect" src="uploads/IMG-20260322-WA0052.jpg" placeholder="Portret Joyce — binnen, terracotta kleding"></image-slot>
+        </div>
+        <div style="position: absolute; right: -12px; bottom: -26px; width: clamp(92px, 11vw, 130px); height: clamp(92px, 11vw, 130px); border-radius: 50%; overflow: hidden; border: 7px solid #EFE6D6;">
+          <image-slot id="bw-portret-detail" shape="circle" src="uploads/IMG_20260322_163701242_HDR.jpg" placeholder="Detail — kruiden of altaar"></image-slot>
+        </div>
+      </div>
+      <div style="flex: 1 1 340px; min-width: 280px;">
+        <p style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Over mij</p>
+        <h2 style="margin: 0 0 clamp(18px, 2.2vw, 26px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(30px, 3.8vw, 50px); line-height: 1; letter-spacing: -.03em; color: #4A322A;">Joyce Kootker</h2>
+        <p style="margin: 0 0 1.2em; font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Ik werk met de adem en kruiden. Ik heb een achtergrond als neurowetenschapper en werk vanuit de eeuwenoude wijsheid uit ademwerk, energie, natuurgeneeskunde en kruidenleer.</p>
+        <p style="margin: 0 0 clamp(22px, 3vw, 30px); font-size: clamp(15px, 1.5vw, 17px); line-height: 1.85; color: #83685D; text-wrap: pretty;">Mijn aanpak: wanneer jij een ja voelt, begeleid ik je om weer in contact te komen met jezelf, te reguleren. Ik reik je tools aan om zonder mij zelf weer verder te kunnen.</p>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <a href="over-mij.html" style="padding: 15px 30px; border-radius: 999px; border: 1px solid rgba(74,50,42,.28); color: #4A322A; font-family: 'Outfit', sans-serif; font-size: 15px; transition: border-color .4s ease;" style-hover="border-color: #C6645F; color: #C6645F">Meer over mij</a>
+          <a href="#contact" style="padding: 15px 30px; border-radius: 999px; background: #C6645F; color: #F7F1E8; font-family: 'Outfit', sans-serif; font-size: 15px; transition: transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="transform: translateY(-3px); background: #A94F4B; color: #F7F1E8">Neem contact met me op</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div style="height: clamp(150px, 20vw, 300px); background: linear-gradient(to bottom, #EFE6D6 0%, #E5D6C4 9%, #D6C2AD 19%, #C0A791 30%, #A78872 41%, #8C6B58 52%, #715343 63%, #573F33 74%, #4E3A31 85%, #45332B 94%, #402E27 100%);"></div>
+
+  <section id="ademverbond" style="position: relative; padding: clamp(50px, 8vh, 110px) clamp(20px, 5vw, 64px) clamp(90px, 16vh, 180px); background: #402E27; overflow: hidden;">
+    <div style="position: absolute; inset: 0; opacity: .52;">
+      <image-slot id="bw-ademverbond" shape="rect" src="uploads/ademverbond-kring.jpg" placeholder="Sfeerfoto groepssessie — liggend, breed"></image-slot>
+    </div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to right, rgba(64,46,39,.94) 20%, rgba(64,46,39,.55) 100%);"></div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #402E27 0%, rgba(64,46,39,.7) 6%, rgba(64,46,39,0) 20%, rgba(64,46,39,0) 80%, rgba(64,46,39,.7) 94%, #402E27 100%);"></div>
+    <a href="ademverbond.html" style="position: relative; max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(28px, 4vw, 44px) clamp(24px, 3.5vw, 48px); border-radius: 22px; border: 1px solid rgba(247,241,232,.18); background: rgba(247,241,232,.05); transition: transform .5s cubic-bezier(.2,.8,.2,1), border-color .5s ease, background .5s ease;" style-hover="transform: translateY(-4px); border-color: rgba(198,100,95,.55); background: rgba(247,241,232,.09); color: #F7F1E8">
+      <div>
+        <p style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #E1CBA5;">Ademwerk in groepen</p>
+        <h2 style="margin: 0 0 14px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(38px, 6vw, 82px); line-height: .95; letter-spacing: -.04em; color: #F7F1E8;">Ademverbond</h2>
+        <p style="margin: 0; max-width: 560px; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(17px, 1.9vw, 22px); line-height: 1.55; color: #D9C3B4;">Met Cielke Sijben geef ik ademcirkels in Utrecht. Samen zijn wij ‘Ademverbond’.</p>
+      </div>
+      <span style="flex: 0 0 auto; display: flex; align-items: center; justify-content: center; width: 62px; height: 62px; border-radius: 50%; background: #F7F1E8; color: #402E27; font-size: 24px; line-height: 1;">→</span>
+    </a>
+  </section>
+
+  <div style="height: clamp(150px, 20vw, 300px); background: linear-gradient(to bottom, #402E27 0%, #47342C 13%, #543E34 26%, #5E4337 38%, #7C5E4D 50%, #9C7C66 61%, #BC9E86 72%, #D4BBA6 81%, #E7D6C4 89%, #F3EADE 96%, #F7F1E8 100%);"></div>
+
+  <footer id="contact" style="padding: clamp(40px, 7vh, 90px) clamp(20px, 5vw, 64px) 40px; background: #F7F1E8;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; gap: clamp(32px, 5vw, 64px); padding-bottom: clamp(48px, 7vw, 80px); border-bottom: 1px solid rgba(74,50,42,.14);">
+        <div>
+          <p style="margin: 0 0 14px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Contact</p>
+          <h2 style="margin: 0 0 clamp(20px, 3vw, 30px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(36px, 5.4vw, 68px); line-height: .95; letter-spacing: -.035em; color: #4A322A;">Voel je een ja?</h2>
+          <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.8; color: #83685D;">App gerust — via WhatsApp reageer ik meestal snel. Bellen kan ook, al ben ik niet altijd bereikbaar.</p>
+        </div>
+        <div style="width: 100%; max-width: 440px; margin-left: auto; display: flex; flex-direction: column; gap: 10px;">
+          <a href="https://wa.me/31610913904" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-radius: 16px; background: #4A322A; color: #F3E8DD; font-family: 'Outfit', sans-serif; font-size: 17px; transition: transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="transform: translateX(6px); color: #F3E8DD">WhatsApp <span style="color: #E1CBA5; font-size: 14px;">06 10 91 39 04</span></a>
+          <a href="mailto:joycekootker@gmail.com" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-radius: 16px; border: 1px solid rgba(74,50,42,.18); color: #4A322A; font-family: 'Outfit', sans-serif; font-size: 17px; transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s ease;" style-hover="transform: translateX(6px); border-color: #C6645F; color: #4A322A">E-mail <span style="color: #83685D; font-size: 14px;">joycekootker@gmail.com</span></a>
+          <a href="https://hipsy.nl/bewonder-1" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-radius: 16px; border: 1px solid rgba(74,50,42,.18); color: #4A322A; font-family: 'Outfit', sans-serif; font-size: 17px; transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s ease;" style-hover="transform: translateX(6px); border-color: #C6645F; color: #4A322A">Komende events &amp; boeken <span style="color: #83685D; font-size: 20px;">→</span></a>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 28px;">
+        <a href="#top" style="font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: #4A322A;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .1em;"></span>wonder</a>
+        <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px;">
+          <a href="https://www.instagram.com/joycekootker/" target="_blank" rel="noopener" style="color: #83685D;" style-hover="color: #C6645F">Instagram</a>
+          <a href="ademverbond.html" style="color: #83685D;" style-hover="color: #C6645F">Ademverbond</a>
+          <span style="color: #A08A7E;">Utrecht</span>
+          <span style="color: #A08A7E;">© 2026 be·wonder</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const CARDS = [
+  { title: 'Kruiden', slotId: 'bw-card-kruiden', slotHint: 'Foto kruiden / planten — staand',
+    src: 'uploads/IMG_20260618_142340968_HDR.jpg', href: 'aanbod.html#kruiden',
+    body: 'Holistisch werken met de kracht van planten, afgestemd op wat jij nodig hebt.',
+    tags: ['Consult', 'Op maat'] },
+  { title: 'Ademwerk', slotId: 'bw-card-adem', slotHint: 'Foto ademsessie — staand',
+    src: 'uploads/IMG-20260322-WA0069.jpg', href: 'aanbod.html#ademwerk',
+    body: 'Holotropic breathwork, pranayama en transformational breathwork — 1 op 1 of in een groep.',
+    tags: ['1 op 1', 'Groep'] },
+  { title: 'Reiki', slotId: 'bw-card-energie', slotHint: 'Foto reiki / altaar — staand',
+    src: 'uploads/IMG_20260322_163701242_HDR.jpg', href: 'aanbod.html#reiki',
+    body: 'Reiki en regulatie van het zenuwstelsel. Rust brengen in wat gespannen staat.',
+    tags: ['1 op 1', 'Zenuwstelsel'] }
+];
+
+class Component extends DCLogic {
+  state = { menuOpen: false, isMobile: false, scrolled: false };
+
+  constructor(props) {
+    super(props);
+    this.canvasRef = React.createRef();
+    this.welkomRef = React.createRef();
+    this.padRef = React.createRef();
+  }
+
+  // Zachte GSAP-onthulling van de tegeltekst bij hover/tap.
+  revealCard(el, show) {
+    const gsap = window.gsap;
+    if (!el) return;
+    const card = el.closest('article');
+    const title = card && card.querySelector('[data-reveal-title]');
+    // Zonder levende ticker meteen zetten — nooit onzichtbaar blijven staan.
+    if (!gsap || gsap.ticker.frame === 0) {
+      el.style.height = show ? 'auto' : '0px';
+      el.style.opacity = show ? '1' : '0';
+      return;
+    }
+    gsap.killTweensOf(el);
+    if (show) {
+      gsap.to(el, { height: 'auto', opacity: 1, duration: 0.9, ease: 'power3.out' });
+      gsap.fromTo(el.children, { y: 14 }, { y: 0, duration: 0.9, stagger: 0.12, ease: 'power3.out', delay: 0.1 });
+    } else {
+      gsap.to(el, { height: 0, opacity: 0, duration: 0.55, ease: 'power2.inOut' });
+    }
+  }
+
+  componentDidMount() {
+    this.onResize = () => this.setState({ isMobile: window.innerWidth < 700 });
+    this.onResize();
+    window.addEventListener('resize', this.onResize);
+    this.onScroll = () => {
+      const s = window.scrollY > Math.max(120, window.innerHeight * 0.7);
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    this.onScroll();
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.loadThree();
+    this.startGsap();
+    this.startPad();
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('resize', this.onResize);
+    window.removeEventListener('scroll', this.onScroll);
+    clearTimeout(this.safetyTimer);
+    if (this.padSt) this.padSt.kill();
+    if (this.padTl) this.padTl.kill();
+    this.stopThree();
+  }
+
+  stopThree() {
+    if (this.raf) cancelAnimationFrame(this.raf);
+    this.raf = null;
+    if (this.onCanvasResize) window.removeEventListener('resize', this.onCanvasResize);
+    if (this.onPointer) window.removeEventListener('pointermove', this.onPointer);
+    if (this.heroObserver) { this.heroObserver.disconnect(); this.heroObserver = null; }
+    if (this.renderer) { this.renderer.dispose(); this.renderer = null; }
+  }
+
+  loadThree() {
+    if (window.THREE) { this.startThree(); return; }
+    let tag = document.querySelector('script[data-bw-three]');
+    if (!tag) {
+      tag = document.createElement('script');
+      tag.setAttribute('data-bw-three', '');
+      tag.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+      document.head.appendChild(tag);
+    }
+    tag.addEventListener('load', () => this.startThree(), { once: true });
+    tag.addEventListener('error', (e) => console.warn('three load failed', e), { once: true });
+  }
+
+  startThree() {
+    const THREE = window.THREE;
+    const canvas = this.canvasRef.current;
+    if (!canvas) return;
+    if (!THREE) {
+      if ((this._threeTries = (this._threeTries || 0) + 1) < 40) setTimeout(() => this.startThree(), 100);
+      return;
+    }
+    if (this.renderer) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false });
+    renderer.setPixelRatio(1);
+    this.renderer = renderer;
+    const scene = new THREE.Scene();
+    const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+
+    const uniforms = {
+      uTime: { value: 0 },
+      uRes: { value: new THREE.Vector2(1, 1) },
+      uMouse: { value: new THREE.Vector2(0.5, 0.5) },
+      uBreath: { value: 0 }
+    };
+
+    const material = new THREE.ShaderMaterial({
+      uniforms,
+      vertexShader: 'void main(){ gl_Position = vec4(position, 1.0); }',
+      fragmentShader: [
+        'precision highp float;',
+        'uniform float uTime; uniform vec2 uRes; uniform vec2 uMouse; uniform float uBreath;',
+        'vec3 CREAM = vec3(0.988,0.965,0.930);',
+        'vec3 ROSE  = vec3(0.925,0.412,0.365);',
+        'vec3 EMBER = vec3(1.000,0.588,0.427);',
+        'vec3 DEEP  = vec3(0.212,0.153,0.129);',
+        'vec3 SAND  = vec3(0.949,0.855,0.694);',
+        // Analytisch (sinus) i.p.v. ruis: geen blokjes, en veel goedkoper voor de GPU.
+        'void main(){',
+        '  vec2 uv = gl_FragCoord.xy / uRes.xy;',
+        '  vec2 p = (gl_FragCoord.xy - 0.5*uRes.xy) / min(uRes.x, uRes.y);',
+        '  float t = uTime * 0.62;',
+        '  float breath = uBreath;',
+        '  p += (uMouse - 0.5) * 0.30;',
+        '  float f = sin(p.x*2.05 + t*0.90 + sin(p.y*1.70 - t*0.62)*1.45);',
+        '  f += sin(p.y*2.55 - t*0.72 + sin(p.x*2.25 + t*0.48)*1.25);',
+        '  f += sin((p.x + p.y)*1.85 + t*1.05);',
+        '  f = f / 3.0 * 0.5 + 0.5;',
+        '  float d = length(p * vec2(0.50, 1.00));',
+        '  float glow = smoothstep(1.40 + breath*0.30, 0.0, d);',
+        '  vec3 col = mix(DEEP, ROSE, smoothstep(0.12, 0.82, f) * glow * (1.10 + breath*0.35));',
+        '  col = mix(col, EMBER, smoothstep(0.48, 1.00, f) * glow * (0.52 + breath*0.30));',
+        '  col = mix(col, SAND, smoothstep(0.76, 1.06, f) * glow * 0.30);',
+        '  col = mix(col, CREAM, smoothstep(0.92, 1.08, f * glow) * 0.20);',
+        '  col *= 0.90 + 0.30 * smoothstep(1.7, 0.0, d);',
+        '  col = mix(col, DEEP, smoothstep(0.70, 1.0, uv.y) * 0.22);',
+        '  gl_FragColor = vec4(col, 1.0);',
+        '}'
+      ].join('\n')
+    });
+
+    scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material));
+
+    const resize = () => {
+      const w = canvas.clientWidth || window.innerWidth;
+      const h = canvas.clientHeight || window.innerHeight;
+      renderer.setSize(w, h, false);
+      uniforms.uRes.value.set(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
+    };
+    this.onCanvasResize = resize;
+    window.addEventListener('resize', resize);
+    resize();
+
+    const targetMouse = { x: 0.5, y: 0.5 };
+    this.onPointer = (e) => {
+      const touch = e.touches && e.touches[0];
+      targetMouse.x = (touch ? touch.clientX : e.clientX) / window.innerWidth;
+      targetMouse.y = 1 - (touch ? touch.clientY : e.clientY) / window.innerHeight;
+    };
+    window.addEventListener('pointermove', this.onPointer);
+
+    let visible = true;
+    if (window.IntersectionObserver) {
+      this.heroObserver = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 });
+      this.heroObserver.observe(canvas);
+    }
+
+    const start = performance.now();
+    let last = 0;
+    const loop = () => {
+      this.raf = requestAnimationFrame(loop);
+      const now = performance.now();
+      if (!visible) return;
+      last = now;
+      const t = (now - start) / 1000;
+      uniforms.uTime.value = reduce ? 0 : t;
+      // 4 in, 6 uit — 10s ademcyclus
+      const cyc = (t % 10) / 10;
+      const b = cyc < 0.4
+        ? 0.5 - 0.5 * Math.cos(Math.PI * (cyc / 0.4))
+        : 0.5 + 0.5 * Math.cos(Math.PI * ((cyc - 0.4) / 0.6));
+      uniforms.uBreath.value = reduce ? 0.5 : b;
+      uniforms.uMouse.value.x += (targetMouse.x - uniforms.uMouse.value.x) * 0.04;
+      uniforms.uMouse.value.y += (targetMouse.y - uniforms.uMouse.value.y) * 0.04;
+      renderer.render(scene, camera);
+    };
+    loop();
+  }
+
+  // Het pad: drie stippen die één keer doorlopen zodra de sectie in beeld komt.
+  startPad(attempt) {
+    const root = this.padRef.current;
+    const gsap = window.gsap;
+    if (!root || !gsap || !window.ScrollTrigger) {
+      if ((attempt || 0) < 40) setTimeout(() => this.startPad((attempt || 0) + 1), 120);
+      return;
+    }
+    const dots = [1, 2, 3].map((n) => root.querySelector('[data-step="' + n + '"]'));
+    if (dots.some((d) => !d)) return;
+
+    if (this.padSt) this.padSt.kill();
+    if (this.padTl) this.padTl.kill();
+
+    gsap.registerPlugin(window.ScrollTrigger);
+    // Elke stip is onzichtbaar tot hij aan de beurt is en vervaagt daarna weer;
+    // alleen 'zelf verder' blijft staan.
+    const tl = gsap.timeline({ paused: true });
+    tl.set(dots, { opacity: 0, scale: 0.9, filter: 'brightness(1) saturate(1)' })
+      .to(dots[0], { opacity: 1, scale: 1.22, duration: 1.1, ease: 'power2.out' })
+      .to(dots[0], { opacity: 0, scale: 0.94, duration: 1.4, ease: 'power2.inOut' }, '+=0.35')
+      .to(dots[1], { opacity: 1, scale: 1.24, duration: 1.3, ease: 'power2.out' }, 1.9)
+      .to(dots[1], { opacity: 0, scale: 0.94, duration: 1.6, ease: 'power2.inOut' }, '+=1.5')
+      .to(dots[2], { opacity: 1, scale: 1.2, duration: 1.7, ease: 'power2.out' }, '-=0.8');
+    this.padTl = tl;
+
+    this.padSt = window.ScrollTrigger.create({
+      trigger: root,
+      start: 'top 85%',
+      onEnter: () => tl.restart(),
+      onEnterBack: () => tl.restart()
+    });
+  }
+
+  startGsap(attempt) {
+    const gsap = window.gsap;
+    if (!gsap) {
+      if ((attempt || 0) < 40) setTimeout(() => this.startGsap((attempt || 0) + 1), 100);
+      return;
+    }
+    if (window.ScrollTrigger) gsap.registerPlugin(window.ScrollTrigger);
+    gsap.ticker.lagSmoothing(0);
+    gsap.ticker.wake();
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;
+
+    // Alles animeert alleen nog beweging vanaf een zichtbare beginstand, dus er valt
+    // niets onzichtbaar weg. Eén refresh volstaat; triggers nooit killen.
+    const remember = () => {};
+    clearTimeout(this.safetyTimer);
+    this.safetyTimer = setTimeout(() => {
+      try {
+        if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      } catch (err) { console.warn('bw refresh', err); }
+    }, 1200);
+
+    // Hero-entree is pure CSS (bwRise) — nooit afhankelijk van de GSAP-ticker.
+    const w = this.welkomRef.current;
+    if (w) {
+      const lines = gsap.utils.toArray(w.querySelectorAll('p'));
+      remember(lines);
+      lines.forEach((el) => {
+        gsap.fromTo(el, { y: 34 }, {
+          y: 0, duration: 1.3, ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 92%' }
+        });
+      });
+    }
+
+    // Alleen beweging, geen opacity: kop blijft leesbaar als een tween niet loopt.
+    const root = this.welkomRef.current ? this.welkomRef.current.closest('div') : document;
+    gsap.utils.toArray((root || document).querySelectorAll('section h2, section article')).forEach((el) => {
+      gsap.fromTo(el, { y: 28 }, {
+        y: 0, duration: 1.1, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 92%' }
+      });
+    });
+
+    if (window.ScrollTrigger) {
+      window.addEventListener('load', () => window.ScrollTrigger.refresh(), { once: true });
+    }
+  }
+
+  renderVals() {
+    const isMobile = this.state.isMobile;
+    const scrolled = this.state.scrolled;
+    const lightNav = !scrolled;
+
+    return {
+      navColor: lightNav ? '#F7F1E8' : '#4A322A',
+      headerBg: scrolled ? 'rgba(247,241,232,.94)' : 'rgba(64,46,39,.28)',
+      headerBlur: 'blur(14px)',
+      headerBorder: scrolled ? 'rgba(74,50,42,.12)' : 'transparent',
+      headerPad: scrolled ? '13px' : '20px',
+      navItemDisplay: isMobile ? 'none' : 'inline-block',
+      navCtaDisplay: isMobile || window.innerWidth < 900 ? 'none' : 'inline-block',
+      burgerDisplay: isMobile ? 'flex' : 'none',
+      menuOpen: this.state.menuOpen,
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      canvasRef: this.canvasRef,
+      welkomRef: this.welkomRef,
+      padRef: this.padRef,
+      events: (() => {
+        const A = window.BW_AGENDA || {};
+        const komend = window.BW_komend ? window.BW_komend(A.workshops) : [];
+        if (!komend.length) {
+          return [{ date: 'Nieuwe data volgen', title: 'Bekijk de agenda op Hipsy', spots: 'Nieuwe edities kondig ik daar als eerste aan', href: A.workshopsOverzicht || 'https://hipsy.nl/bewonder-1' }];
+        }
+        return komend.map((ev) => ({
+          date: ev.datumLang + ' · ' + ev.tijd,
+          title: ev.titel,
+          spots: ev.plaats + ' · kleine groep, 6 plekken',
+          href: ev.href
+        }));
+      })(),
+      cards: CARDS.map((c) => Object.assign({}, c, {
+        open: (e) => {
+          if (isMobile) return;
+          const el = e.currentTarget.querySelector('[data-reveal]');
+          if (el) this.revealCard(el, true);
+        },
+        close: (e) => {
+          if (isMobile) return;
+          const el = e.currentTarget.querySelector('[data-reveal]');
+          if (el) this.revealCard(el, false);
+        },
+        toggle: (e) => {
+          const el = e.currentTarget.querySelector('[data-reveal]');
+          if (!el) return;
+          const isOpen = el.getBoundingClientRect().height > 2;
+          if (!isOpen) {
+            document.querySelectorAll('#aanbod [data-reveal]').forEach((other) => {
+              if (other !== el) this.revealCard(other, false);
+            });
+          }
+          this.revealCard(el, !isOpen);
+        }
+      }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

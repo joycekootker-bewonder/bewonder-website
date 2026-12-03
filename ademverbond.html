@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ademverbond — ademcirkels in Utrecht | Joyce &amp; Cielke</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Open+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #402E27; color: #4A322A; font-family: 'Open Sans', system-ui, sans-serif; overflow-x: hidden; }
+  * { box-sizing: border-box; }
+  a { color: #A94F4B; text-decoration: none; }
+  a:hover { color: #C6645F; }
+  ::selection { background: #C6645F; color: #F7F1E8; }
+  /* Ademverbond-foto's: naast elkaar op groot scherm, op de telefoon op één plek met een langzame crossfade */
+  .av-fotos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); }
+  .av-foto { position: relative; height: clamp(300px, 46vh, 480px); border-radius: 20px; overflow: hidden; }
+  @media (max-width: 760px) {
+    .av-fotos { display: block; position: relative; height: min(125vw, 540px); border-radius: 20px; overflow: hidden; }
+    .av-foto { position: absolute; inset: 0; height: auto; }
+    .av-foto:nth-child(2) { opacity: 0; animation: av-fade-2 18s ease-in-out infinite; }
+    .av-foto:nth-child(3) { opacity: 0; animation: av-fade-3 18s ease-in-out infinite; }
+  }
+  @keyframes av-fade-2 { 0%, 27% { opacity: 0; } 36%, 70% { opacity: 1; } 70.1%, 100% { opacity: 0; } }
+  @keyframes av-fade-3 { 0%, 61% { opacity: 0; } 70%, 94% { opacity: 1; } 100% { opacity: 0; } }
+  @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+    .av-fotos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; height: auto; border-radius: 0; overflow: visible; }
+    .av-foto { position: relative; inset: auto; height: min(125vw, 540px); opacity: 1 !important; animation: none !important; }
+  }
+</style>
+<script src="./image-slot.js"></script>
+<script src="./agenda.js"></script>
+</helmet>
+
+<div style="position: relative; width: 100%; background: #F7F1E8; font-family: 'Open Sans', system-ui, sans-serif;">
+
+  <header style="position: sticky; top: 0; z-index: 120; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(20px, 5vw, 64px); background: rgba(64,46,39,.88); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(247,241,232,.14);">
+    <a href="./" style="font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(15px, 1.5vw, 18px); letter-spacing: .16em; text-transform: uppercase; color: #F7F1E8;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #F09468; vertical-align: .27em; margin: 0 .1em;"></span>wonder</a>
+    <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 2.4vw, 30px);">
+      <a href="aanbod.html" style="font-family: 'Outfit', sans-serif; font-size: 15px; color: #F3E8DD;" style-hover="opacity: .6; color: #F3E8DD">Aanbod</a>
+      <a href="over-mij.html" style="font-family: 'Outfit', sans-serif; font-size: 15px; color: #F3E8DD;" style-hover="opacity: .6; color: #F3E8DD">Over mij</a>
+      <a href="ademverbond.html" style="font-family: 'Outfit', sans-serif; font-size: 15px; color: #F09468;">Ademverbond</a>
+      <a href="contact.html" style="font-family: 'Outfit', sans-serif; font-size: 15px; color: #F3E8DD;" style-hover="opacity: .6; color: #F3E8DD">Contact</a>
+    </nav>
+  </header>
+
+  <section style="position: relative; min-height: 62svh; display: flex; align-items: flex-end; padding: clamp(70px, 12vh, 150px) clamp(20px, 5vw, 64px) clamp(44px, 7vh, 80px); background: #402E27; overflow: hidden;">
+    <div style="position: absolute; inset: 0; opacity: .58;">
+      <image-slot id="av-hero" shape="rect" src="uploads/ademverbond-kring.jpg" placeholder="Ademcirkel met yogamatten — liggend"></image-slot>
+    </div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to top, rgba(64,46,39,.94) 0%, rgba(64,46,39,.55) 45%, rgba(64,46,39,.35) 100%);"></div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, rgba(64,46,39,.6) 0%, rgba(64,46,39,0) 22%, rgba(64,46,39,0) 88%, #402E27 100%);"></div>
+    <div style="position: relative; max-width: 1280px; margin: 0 auto; width: 100%;">
+      <p style="margin: 0 0 14px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #E1CBA5;">Ademwerk in groepen</p>
+      <h1 style="margin: 0 0 clamp(20px, 3vw, 30px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(42px, 8vw, 116px); line-height: .92; letter-spacing: -.04em; color: #F7F1E8;">Ademverbond</h1>
+      <p style="margin: 0; max-width: 560px; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(18px, 2vw, 24px); line-height: 1.55; color: #D9C3B4;">Ademcirkels in Utrecht. Met Cielke samen zijn wij ‘Ademverbond’.</p>
+    </div>
+  </section>
+
+  <section style="padding: clamp(50px, 9vh, 110px) clamp(20px, 5vw, 64px); background: #402E27;">
+    <div style="max-width: 900px; margin: 0 auto;">
+      <p style="margin: 0 0 1.3em; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.85; color: #F3E8DD; text-wrap: pretty;">In een ademcirkel werkt de adem anders dan één op één. Je ligt in een kring, het veld doet mee, en wat er bij de één beweegt, raakt de ander. Je hoeft niets te presteren en niets te delen — je bent er, en je ademt.</p>
+      <p style="margin: 0 0 1.3em; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.85; color: #D9C3B4; text-wrap: pretty;">Cielke en ik begeleiden samen. Twee stemmen betekent dat er altijd iemand naast je kan zitten wanneer dat nodig is, en dat we ruimte kunnen houden voor de hele groep.</p>
+      <p style="margin: 0; font-size: clamp(16px, 1.7vw, 19px); line-height: 1.85; color: #D9C3B4; text-wrap: pretty;">Je hoeft geen ervaring te hebben. Kom zoals je bent, in kleren waarin je makkelijk kunt liggen.</p>
+    </div>
+  </section>
+
+  <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(50px, 9vh, 110px); background: #402E27;">
+    <div class="av-fotos" style="max-width: 1280px; margin: 0 auto;">
+      <div class="av-foto">
+        <image-slot id="av-cielke-1" shape="rect" src="uploads/ademverbond-selfie-roze.jpg" placeholder="Joyce &amp; Cielke"></image-slot>
+      </div>
+      <div class="av-foto">
+        <image-slot id="av-trap-3" shape="rect" src="uploads/ademverbond-trap.jpg" placeholder="Joyce &amp; Cielke op de trap"></image-slot>
+      </div>
+      <div class="av-foto">
+        <image-slot id="av-bank-4" shape="rect" src="uploads/ademverbond-joyce-cielke-bank.jpg" placeholder="Joyce &amp; Cielke op de bank"></image-slot>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(70px, 12vh, 140px); background: #402E27;">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; padding: clamp(28px, 4vw, 48px); border-radius: 22px; border: 1px solid rgba(247,241,232,.2); background: rgba(247,241,232,.05);">
+      <div>
+        <p style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #E1CBA5;">Data &amp; aanmelden</p>
+        <h2 style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(28px, 4vw, 46px); line-height: 1; letter-spacing: -.03em; color: #F7F1E8;">Komende ademcirkels</h2>
+        <p style="margin: 0; max-width: 520px; font-size: 15px; line-height: 1.75; color: #D9C3B4;">Kies een datum — je meldt je aan via Hipsy.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 420px;">
+        <sc-for list="{{ cirkels }}" as="c" hint-placeholder-count="2">
+          <a href="{{ c.href }}" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 22px 16px 26px; border-radius: 999px; background: #F7F1E8; color: #402E27; font-family: 'Outfit', sans-serif; transition: transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="transform: translateY(-3px); color: #402E27">
+            <span style="display: flex; flex-direction: column; gap: 2px;">
+              <span style="font-size: 17px; font-weight: 400;">{{ c.label }}</span>
+              <span style="font-size: 13px; color: #83685D;">{{ c.sub }}</span>
+            </span>
+            <span style="font-size: 18px;">→</span>
+          </a>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <div style="height: clamp(100px, 14vw, 190px); background: linear-gradient(to bottom, #402E27 0%, #4A362E 9%, #5C453A 19%, #765645 30%, #9C7C67 43%, #BFA48D 56%, #DCC9B4 70%, #EFE3D2 85%, #F7F1E8 100%);"></div>
+
+  <footer style="padding: clamp(30px, 5vh, 60px) clamp(20px, 5vw, 64px) 40px; background: #F7F1E8;">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; gap: clamp(32px, 5vw, 64px); padding-bottom: clamp(40px, 6vw, 70px); border-bottom: 1px solid rgba(74,50,42,.14);">
+        <div>
+          <p style="margin: 0 0 14px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Contact</p>
+          <h2 style="margin: 0 0 clamp(18px, 2.5vw, 26px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(32px, 4.6vw, 58px); line-height: .95; letter-spacing: -.035em; color: #4A322A;">Vragen over een cirkel?</h2>
+          <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.8; color: #83685D;">App gerust — via WhatsApp reageer ik meestal snel.</p>
+        </div>
+        <div style="width: 100%; max-width: 440px; margin-left: auto; display: flex; flex-direction: column; gap: 10px;">
+          <a href="https://wa.me/31610913904" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-radius: 16px; background: #4A322A; color: #F3E8DD; font-family: 'Outfit', sans-serif; font-size: 17px; transition: transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="transform: translateX(6px); color: #F3E8DD">WhatsApp <span style="color: #E1CBA5; font-size: 14px;">06 10 91 39 04</span></a>
+          <a href="mailto:joycekootker@gmail.com" style="display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 24px; border-radius: 16px; border: 1px solid rgba(74,50,42,.18); color: #4A322A; font-family: 'Outfit', sans-serif; font-size: 17px; transition: transform .4s cubic-bezier(.2,.8,.2,1), border-color .4s ease;" style-hover="transform: translateX(6px); border-color: #C6645F; color: #4A322A">E-mail <span style="color: #83685D; font-size: 14px;">joycekootker@gmail.com</span></a>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 28px;">
+        <a href="./" style="font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: #4A322A;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .1em;"></span>wonder</a>
+        <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px;">
+          <a href="https://www.instagram.com/joycekootker/" target="_blank" rel="noopener" style="color: #83685D;" style-hover="color: #C6645F">Instagram</a>
+          <a href="aanbod.html" style="color: #83685D;" style-hover="color: #C6645F">Aanbod</a>
+          <span style="color: #A08A7E;">Utrecht</span>
+          <span style="color: #A08A7E;">© 2026 be·wonder</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const A = window.BW_AGENDA || {};
+    const komend = window.BW_komend ? window.BW_komend(A.ademcirkels) : [];
+    const cirkels = komend.length
+      ? komend.map((c) => ({ label: c.datumLang, sub: c.tijd + ' · ' + c.plaats, href: c.href }))
+      : [{ label: 'Nieuwe data volgen', sub: 'Bekijk de agenda op Hipsy', href: A.ademcirkelsOverzicht || 'https://hipsy.nl/ademverbond' }];
+    return { cirkels };
+  }
+}
+</script>
+</body>
+</html>

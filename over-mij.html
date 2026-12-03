@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Over mij — be·wonder | Joyce Kootker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500&family=Open+Sans:ital,wght@0,300;0,400;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: #F7F1E8; color: #4A322A; font-family: 'Open Sans', system-ui, sans-serif; overflow-x: hidden; }
+  * { box-sizing: border-box; }
+  a { color: #A94F4B; text-decoration: none; }
+  a:hover { color: #C6645F; }
+  ::selection { background: #C6645F; color: #F7F1E8; }
+</style>
+<script src="./image-slot.js"></script>
+</helmet>
+
+<div style="position: relative; width: 100%; background: #F7F1E8; font-family: 'Open Sans', system-ui, sans-serif;">
+
+  <header style="position: sticky; top: 0; z-index: 120; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 14px clamp(20px, 5vw, 64px); background: rgba(247,241,232,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(74,50,42,.12);">
+    <a href="./" style="font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(15px, 1.5vw, 18px); letter-spacing: .16em; text-transform: uppercase; color: #4A322A;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .1em;"></span>wonder</a>
+    <nav style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(14px, 2.4vw, 30px);">
+      <a href="aanbod.html" style="font-family: 'Outfit', sans-serif; font-size: 15px; color: #4A322A;" style-hover="opacity: .6">Aanbod</a>
+      <a href="over-mij.html" style="font-family: 'Outfit', sans-serif; font-size: 15px; color: #C6645F;">Over mij</a>
+      <a href="ademverbond.html" style="font-family: 'Outfit', sans-serif; font-size: 15px; color: #4A322A;" style-hover="opacity: .6">Ademverbond</a>
+      <a href="contact.html" style="font-family: 'Outfit', sans-serif; font-size: 15px; color: #4A322A;" style-hover="opacity: .6">Contact</a>
+    </nav>
+  </header>
+
+  <section style="padding: clamp(60px, 11vh, 130px) clamp(20px, 5vw, 64px) clamp(40px, 6vh, 70px);">
+    <div style="max-width: 1280px; margin: 0 auto;">
+      <p style="margin: 0 0 16px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Over mij</p>
+      <h1 style="margin: 0 0 clamp(24px, 3.5vw, 40px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(40px, 7vw, 96px); line-height: .95; letter-spacing: -.04em; color: #4A322A;">Joyce Kootker</h1>
+      <p style="margin: 0; max-width: 660px; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D; text-wrap: pretty;">Alice is mijn tweede naam. Wonderland heeft voor mij iets magisch — om je heen kijken, in de natuur, samen en één zijn.</p>
+    </div>
+  </section>
+
+  <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(50px, 8vh, 100px);">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(32px, 5vw, 72px);">
+      <div style="flex: 0 1 360px; min-width: 240px; position: relative;">
+        <div style="position: relative; height: clamp(340px, 50vh, 520px); border-radius: 140px 22px 140px 22px; overflow: hidden;">
+          <image-slot id="om-portret" shape="rect" src="uploads/IMG-20260322-WA0052.jpg" placeholder="Portret Joyce"></image-slot>
+        </div>
+        <div style="position: absolute; right: -12px; bottom: -26px; width: clamp(92px, 11vw, 130px); height: clamp(92px, 11vw, 130px); border-radius: 50%; overflow: hidden; border: 7px solid #F7F1E8;">
+          <image-slot id="om-detail" shape="circle" src="uploads/IMG_20260322_163701242_HDR.jpg" placeholder="Detail"></image-slot>
+        </div>
+      </div>
+      <div style="flex: 1 1 420px; min-width: 290px;">
+        <p style="margin: 0 0 1.3em; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Ik werk met de adem en met kruiden. Mijn achtergrond ligt in de neurowetenschappen — ik weet wat er in een zenuwstelsel gebeurt als het te lang aan staat. Daarnaast werk ik vanuit de eeuwenoude wijsheid uit ademwerk, energie, natuurgeneeskunde en kruidenleer.</p>
+        <p style="margin: 0 0 1.3em; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.85; color: #4A322A; text-wrap: pretty;">Die twee sluiten elkaar niet uit. Wat een plant doet, is te verklaren; wat een ademsessie losmaakt, is te voelen. Ik heb geen keuze willen maken tussen begrijpen en ervaren.</p>
+        <p style="margin: 0 0 1.3em; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.85; color: #83685D; text-wrap: pretty;">Mijn aanpak: wanneer jij een ja voelt, begeleid ik je om weer in contact te komen met jezelf en te reguleren. Ik reik je tools aan om zonder mij zelf weer verder te kunnen — dat is het doel, niet dat je blijft komen.</p>
+        <p style="margin: 0; font-size: clamp(16px, 1.6vw, 18px); line-height: 1.85; color: #83685D; text-wrap: pretty;">Vanuit die plek werd be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .08em;"></span>wonder geboren.</p>
+      </div>
+    </div>
+  </section>
+
+  <div style="height: clamp(100px, 14vw, 190px); background: linear-gradient(to bottom, #F7F1E8 0%, #EFE3D2 14%, #DCC9B4 28%, #BFA48D 42%, #9C7C67 56%, #765645 70%, #5C453A 82%, #4A362E 92%, #402E27 100%);"></div>
+
+  <section style="position: relative; padding: clamp(60px, 10vh, 120px) clamp(20px, 5vw, 64px); background: #402E27; overflow: hidden;">
+    <div style="position: absolute; top: -30%; left: 50%; width: 70vw; height: 70vw; margin-left: -35vw; border-radius: 50%; background: radial-gradient(circle, rgba(236,105,93,.28), rgba(74,50,42,0) 68%); pointer-events: none;"></div>
+    <div style="position: absolute; inset: 0; pointer-events: none; background: linear-gradient(to bottom, #402E27 0%, rgba(64,46,39,.72) 6%, rgba(64,46,39,0) 18%, rgba(64,46,39,0) 82%, rgba(64,46,39,.72) 94%, #402E27 100%);"></div>
+    <div style="position: relative; max-width: 900px; margin: 0 auto; text-align: center;">
+      <p style="margin: 0 0 clamp(26px, 4vw, 40px); font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(20px, 2.6vw, 32px); line-height: 1.5; color: #F3E8DD; text-wrap: pretty;">Waarin we in het fysieke zijn — alle andere lagen integreren. Adem en kruiden ondersteunen je bij het nemen van trage tijd, (adem)ruimte.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(14px, 3vw, 34px);">
+        <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Mentaal</span>
+        <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Emotioneel</span>
+        <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Energetisch</span>
+        <span style="font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .28em; text-transform: uppercase; color: #E1CBA5;">Spiritueel</span>
+      </div>
+    </div>
+  </section>
+
+  <div style="height: clamp(100px, 14vw, 190px); background: linear-gradient(to bottom, #402E27 0%, #4A362E 9%, #5C453A 19%, #765645 30%, #9C7C67 43%, #BFA48D 56%, #DCC9B4 70%, #EFE3D2 85%, #F7F1E8 100%);"></div>
+
+  <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(60px, 10vh, 110px); background: #F7F1E8;">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px;">
+      <a href="aanbod.html" style="padding: 15px 30px; border-radius: 999px; background: #4A322A; color: #F7F1E8; font-family: 'Outfit', sans-serif; font-size: 15px; transition: transform .4s cubic-bezier(.2,.8,.2,1);" style-hover="transform: translateY(-3px); color: #F7F1E8">Bekijk het aanbod</a>
+      <a href="contact.html" style="padding: 15px 30px; border-radius: 999px; border: 1px solid rgba(74,50,42,.28); color: #4A322A; font-family: 'Outfit', sans-serif; font-size: 15px; transition: border-color .4s ease;" style-hover="border-color: #C6645F; color: #C6645F">Neem contact met me op</a>
+    </div>
+  </section>
+
+  <footer style="padding: 0 clamp(20px, 5vw, 64px) 40px; background: #F7F1E8;">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; padding-top: 28px; border-top: 1px solid rgba(74,50,42,.14);">
+      <a href="./" style="font-family: 'Outfit', sans-serif; font-weight: 300; font-size: 16px; letter-spacing: .16em; text-transform: uppercase; color: #4A322A;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .1em;"></span>wonder</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px; font-size: 14px;">
+        <a href="https://www.instagram.com/joycekootker/" target="_blank" rel="noopener" style="color: #83685D;" style-hover="color: #C6645F">Instagram</a>
+        <a href="ademverbond.html" style="color: #83685D;" style-hover="color: #C6645F">Ademverbond</a>
+        <span style="color: #A08A7E;">Utrecht</span>
+        <span style="color: #A08A7E;">© 2026 be·wonder</span>
+      </div>
+    </div>
+  </footer>
+
+</div>
+
+</x-dc>
+</body>
+</html>

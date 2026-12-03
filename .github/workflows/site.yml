@@ -1,0 +1,58 @@
+# Zet de website live en houdt de Hipsy-agenda bij.
+#  - bij elke wijziging in de site (push naar main)
+#  - elke ochtend om ±06:20 (Nederlandse tijd) om nieuwe Hipsy-events op te halen
+#  - handmatig via Actions → "Website" → Run workflow
+name: Website
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  bouwen:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Hipsy-agenda ophalen
+        id: agenda
+        continue-on-error: true
+        run: python3 tools/hipsy_agenda.py
+
+      - name: Agenda-wijziging bewaren
+        run: |
+          if ! git diff --quiet -- agenda.js; then
+            git config user.name "be·wonder agenda"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Agenda bijgewerkt vanuit Hipsy" -- agenda.js
+            git push
+          fi
+
+      - name: Site klaarzetten
+        run: |
+          mkdir -p _site
+          cp -r *.html *.js .image-slots.state.json uploads _site/
+          [ -f CNAME ] && cp CNAME _site/ || true
+          touch _site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4
