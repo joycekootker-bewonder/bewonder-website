@@ -64,9 +64,9 @@
     </div>
   </sc-if>
 
-  <section id="top" style="position: relative; min-height: 56svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: #402E27;">
+  <section id="top" style="position: relative; min-height: calc(56svh + clamp(150px, 20vw, 300px)); padding-bottom: clamp(150px, 20vw, 300px); box-sizing: border-box; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; background: linear-gradient(to bottom, #402E27 calc(100% - clamp(150px, 20vw, 300px)), #F7F1E8 100%);">
       <canvas ref="{{ canvasRef }}" style="position: absolute; inset: 0; width: 100%; height: 100%; display: block;"></canvas>
-      <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(64,46,39,.5) 0%, rgba(64,46,39,0) 35%, rgba(64,46,39,.55) 82%, rgba(64,46,39,.9) 95%, #402E27 100%); pointer-events: none;"></div>
+      <div style="position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(64,46,39,.5) 0%, rgba(64,46,39,0) 26%, rgba(64,46,39,.18) calc(100% - clamp(150px, 20vw, 300px) - 120px), rgba(64,46,39,.28) calc(100% - clamp(150px, 20vw, 300px)), rgba(64,46,39,.12) calc(100% - clamp(150px, 20vw, 300px) * .55), rgba(64,46,39,0) calc(100% - clamp(150px, 20vw, 300px) * .2)); pointer-events: none;"></div>
 
       <div style="position: relative; padding: clamp(120px, 16vh, 190px) clamp(20px, 5vw, 64px) clamp(40px, 6vh, 64px); display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 32px;">
         <div style="max-width: 900px;">
@@ -80,7 +80,6 @@
 
     </section>
 
-  <div style="height: clamp(150px, 20vw, 300px); background: linear-gradient(to bottom, #402E27 0%, #47342C 14%, #543E34 28%, #614438 42%, #83614F 55%, #A5836C 66%, #C2A48D 76%, #D9C1AB 85%, #EADCCB 92%, #F3EBDF 97%, #F7F1E8 100%);"></div>
 
   <section style="position: relative; padding: clamp(50px, 8vh, 110px) clamp(20px, 5vw, 64px) clamp(90px, 16vh, 190px); background: #F7F1E8;">
     <div ref="{{ welkomRef }}" style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: clamp(36px, 5vw, 72px);">
@@ -456,7 +455,8 @@ class Component extends DCLogic {
       uTime: { value: 0 },
       uRes: { value: new THREE.Vector2(1, 1) },
       uMouse: { value: new THREE.Vector2(0.5, 0.5) },
-      uBreath: { value: 0 }
+      uBreath: { value: 0 },
+      uFade: { value: 0 }
     };
 
     const material = new THREE.ShaderMaterial({
@@ -464,7 +464,9 @@ class Component extends DCLogic {
       vertexShader: 'void main(){ gl_Position = vec4(position, 1.0); }',
       fragmentShader: [
         'precision highp float;',
-        'uniform float uTime; uniform vec2 uRes; uniform vec2 uMouse; uniform float uBreath;',
+        'uniform float uTime; uniform vec2 uRes; uniform vec2 uMouse; uniform float uBreath; uniform float uFade;',
+        'vec3 PAGE  = vec3(0.969,0.945,0.910);',
+        'float hash(vec2 q){ return fract(sin(dot(q, vec2(12.9898,78.233))) * 43758.5453); }',
         'vec3 CREAM = vec3(0.988,0.965,0.930);',
         'vec3 ROSE  = vec3(0.925,0.412,0.365);',
         'vec3 EMBER = vec3(1.000,0.588,0.427);',
@@ -472,8 +474,11 @@ class Component extends DCLogic {
         'vec3 SAND  = vec3(0.949,0.855,0.694);',
         // Analytisch (sinus) i.p.v. ruis: geen blokjes, en veel goedkoper voor de GPU.
         'void main(){',
-        '  vec2 uv = gl_FragCoord.xy / uRes.xy;',
-        '  vec2 p = (gl_FragCoord.xy - 0.5*uRes.xy) / min(uRes.x, uRes.y);',
+        // Het kleurveld loopt door in de overgang naar de pagina; posities rekenen vanaf het kopgedeelte.
+        '  vec2 hr = vec2(uRes.x, max(uRes.y - uFade, 1.0));',
+        '  vec2 fc = vec2(gl_FragCoord.x, gl_FragCoord.y - uFade);',
+        '  vec2 uv = fc / hr;',
+        '  vec2 p = (fc - 0.5*hr) / min(hr.x, hr.y);',
         '  float t = uTime * 0.62;',
         '  float breath = uBreath;',
         '  p += (uMouse - 0.5) * 0.30;',
@@ -489,6 +494,12 @@ class Component extends DCLogic {
         '  col = mix(col, CREAM, smoothstep(0.92, 1.08, f * glow) * 0.20);',
         '  col *= 0.90 + 0.30 * smoothstep(1.7, 0.0, d);',
         '  col = mix(col, DEEP, smoothstep(0.70, 1.0, uv.y) * 0.22);',
+        '  float k = clamp(1.0 - gl_FragCoord.y / max(uFade, 1.0), 0.0, 1.0);',
+        '  float dip = smoothstep(0.0, 0.35, k) * (1.0 - smoothstep(0.35, 0.75, k));',
+        '  col = mix(col, DEEP, dip * 0.18);',
+        '  float m = smoothstep(0.12, 1.0, k); m = m*m*(3.0-2.0*m);',
+        '  col = mix(col, PAGE, m);',
+        '  col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 255.0;',
         '  gl_FragColor = vec4(col, 1.0);',
         '}'
       ].join('\n')
@@ -501,6 +512,8 @@ class Component extends DCLogic {
       const h = canvas.clientHeight || window.innerHeight;
       renderer.setSize(w, h, false);
       uniforms.uRes.value.set(w * renderer.getPixelRatio(), h * renderer.getPixelRatio());
+      // zelfde maat als clamp(150px, 20vw, 300px): de overgangszone onderaan de kop
+      uniforms.uFade.value = Math.min(300, Math.max(150, window.innerWidth * 0.2)) * renderer.getPixelRatio();
     };
     this.onCanvasResize = resize;
     window.addEventListener('resize', resize);
