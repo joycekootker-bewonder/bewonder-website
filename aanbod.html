@@ -28,6 +28,9 @@
   @media (hover: none), (max-width: 760px) { .bw-wissel .bw-b { animation: bw-fade 14s ease-in-out infinite; } }
   @keyframes bw-fade { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .bw-wissel .bw-b { animation: none; transition: none; } }
+  /* Intake · sessies · zelf verder: drie naast elkaar, op smallere schermen onder elkaar (nooit een leeg vak) */
+  .ab-stappen { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 820px) { .ab-stappen { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <script src="./image-slot.js"></script>
 <script src="./voorwaarden.js"></script>
@@ -55,7 +58,7 @@
 
   <section id="tarieven" style="padding: 0 clamp(20px, 5vw, 64px) clamp(50px, 8vh, 90px);">
     <div style="max-width: 1280px; margin: 0 auto;">
-      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; margin-bottom: clamp(16px, 2vw, 24px); background: rgba(74,50,42,.16); border: 1px solid rgba(74,50,42,.16); border-radius: 18px; overflow: hidden;">
+      <div class="ab-stappen" style="display: grid; gap: 1px; margin-bottom: clamp(16px, 2vw, 24px); background: rgba(74,50,42,.16); border: 1px solid rgba(74,50,42,.16); border-radius: 18px; overflow: hidden;">
         <div style="padding: clamp(20px, 2.4vw, 30px); background: #F7F1E8;">
           <p style="margin: 0 0 12px; font-family: 'Outfit', sans-serif; font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: #A94F4B;">Eerst</p>
           <p style="margin: 0 0 10px; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(21px, 2.2vw, 27px); letter-spacing: -.02em; color: #4A322A;">Intake</p>
