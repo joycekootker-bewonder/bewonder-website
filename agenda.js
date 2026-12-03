@@ -15,17 +15,25 @@ window.BW_AGENDA = {
 
   // Adem & kruiden workshop (be·wonder) — hipsy.nl/bewonder-1
   workshops: [
-    { start: '2026-12-13T13:00', eind: '17:00', titel: 'Winter editie', plaats: 'Amsterdam',
-      href: 'https://hipsy.nl/event/249816-bewonder-adem-en-kruidenreis' }
+    {"start": "2026-12-13T13:00", "eind": "17:00", "titel": "Winter editie", "plaats": "Rumah Yoga, Amsterdam", "href": "https://hipsy.nl/event/249816-bewonder-adem-en-kruidenreis"}
   ],
   workshopsOverzicht: 'https://hipsy.nl/bewonder-1',
 
   // Ademcirkels (Ademverbond) — hipsy.nl/ademverbond
   ademcirkels: [
-    { start: '2027-01-14T19:30', eind: '22:00', plaats: 'De Vrije Ruimte, Utrecht',
-      href: 'https://hipsy.nl/event/269189-verbonden-ademsessie-in-de-vrije-ruimte-utrecht' },
-    { start: '2027-03-11T19:30', eind: '22:00', plaats: 'De Vrije Ruimte, Utrecht',
-      href: 'https://hipsy.nl/event/269190-verbonden-ademsessie-in-de-vrije-ruimte-utrecht' }
+    {"start": "2024-11-28T19:30", "eind": "22:00", "plaats": "Utrecht", "href": "https://hipsy.nl/event/76577-verbonden-ademcirkel-door-ademverbond-de-vrije-ruimte-utrecht"},
+    {"start": "2025-01-09T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/85209-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"},
+    {"start": "2025-04-17T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/103561-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"},
+    {"start": "2025-09-04T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/138463-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"},
+    {"start": "2026-01-22T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/169743-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"},
+    {"start": "2026-03-05T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/169747-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"},
+    {"start": "2026-03-22T13:00", "eind": "17:00", "plaats": "Rumah Yoga", "href": "https://hipsy.nl/event/195151-bewonder-adem-kruidenreis"},
+    {"start": "2026-04-16T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/169748-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"},
+    {"start": "2026-05-28T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/200662-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"},
+    {"start": "2026-10-08T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/237225-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"},
+    {"start": "2026-11-05T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/218388-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"},
+    {"start": "2027-01-14T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/269189-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"},
+    {"start": "2027-03-11T19:30", "eind": "22:00", "plaats": "De Vrije Ruimte, Utrecht", "href": "https://hipsy.nl/event/269190-verbonden-ademsessie-in-de-vrije-ruimte-utrecht"}
   ],
   ademcirkelsOverzicht: 'https://hipsy.nl/ademverbond'
 };
