@@ -22,6 +22,12 @@
   a { color: #A94F4B; text-decoration: none; }
   a:hover { color: #C6645F; }
   ::selection { background: #C6645F; color: #F7F1E8; }
+  /* Portret wisselt naar de sessiefoto: bij hover (computer) en langzaam vanzelf (telefoon/aanraakscherm) */
+  .om-wissel .om-b { opacity: 0; transition: opacity 1.1s cubic-bezier(.4,0,.2,1); }
+  @media (hover: hover) and (pointer: fine) { .om-wissel:hover .om-b { opacity: 1; } }
+  @media (hover: none), (max-width: 760px) { .om-wissel .om-b { animation: om-fade 14s ease-in-out infinite; } }
+  @keyframes om-fade { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .om-wissel .om-b { animation: none; transition: none; } }
 </style>
 <script src="./image-slot.js"></script>
 <script src="./voorwaarden.js"></script>
@@ -41,17 +47,20 @@
 
   <section style="padding: clamp(60px, 11vh, 130px) clamp(20px, 5vw, 64px) clamp(40px, 6vh, 70px);">
     <div style="max-width: 1280px; margin: 0 auto;">
-      <p style="margin: 0 0 16px; font-family: 'Outfit', sans-serif; font-size: 12px; letter-spacing: .34em; text-transform: uppercase; color: #A94F4B;">Over mij</p>
-      <h1 style="margin: 0 0 clamp(24px, 3.5vw, 40px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(40px, 7vw, 96px); line-height: .95; letter-spacing: -.04em; color: #4A322A;">Joyce Kootker</h1>
+      <p style="margin: 0 0 clamp(14px, 1.8vw, 22px); font-family: 'Outfit', sans-serif; font-size: clamp(13px, 1.25vw, 16px); letter-spacing: .3em; text-transform: uppercase; color: #A94F4B;">Over mij</p>
+      <h1 style="margin: 0 0 clamp(20px, 3vw, 32px); font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(38px, 5.4vw, 76px); line-height: .98; letter-spacing: -.03em; color: #4A322A;">Joyce Kootker</h1>
       <p style="margin: 0; max-width: 660px; font-family: 'Open Sans', sans-serif; font-style: italic; font-weight: 300; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.55; color: #83685D; text-wrap: pretty;">Mijn tweede naam is Alice<br>Ik ver<span style="display: inline-block; width: .1em; height: .1em; border-radius: 50%; background: #C6645F; vertical-align: .26em; margin: 0 .09em;"></span>wonder me graag,<br>sta open voor de magie van het leven<br>Willen we niet allemaal een stukje van Wonderland?</p>
     </div>
   </section>
 
   <section style="padding: 0 clamp(20px, 5vw, 64px) clamp(50px, 8vh, 100px);">
     <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: clamp(32px, 5vw, 72px);">
-      <div style="flex: 0 1 360px; min-width: 240px; position: relative;">
+      <div class="om-wissel" style="flex: 0 1 360px; min-width: 240px; position: relative;">
         <div style="position: relative; height: clamp(340px, 50vh, 520px); border-radius: 140px 22px 140px 22px; overflow: hidden;">
           <image-slot id="om-portret" shape="rect" src="uploads/IMG-20260322-WA0052.jpg" placeholder="Portret Joyce"></image-slot>
+          <div class="om-b" style="position: absolute; inset: 0;">
+            <image-slot id="om-sessie" shape="rect" src="uploads/over-mij-sessie.jpg" placeholder="Joyce tijdens een sessie"></image-slot>
+          </div>
         </div>
         <div style="position: absolute; right: -12px; bottom: -26px; width: clamp(92px, 11vw, 130px); height: clamp(92px, 11vw, 130px); border-radius: 50%; overflow: hidden; border: 7px solid #F7F1E8;">
           <image-slot id="om-detail" shape="circle" src="uploads/IMG_20260322_163701242_HDR.jpg" placeholder="Detail"></image-slot>
