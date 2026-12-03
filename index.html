@@ -45,7 +45,7 @@
       <a href="aanbod.html" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }}; transition: opacity .3s ease;" style-hover="opacity: .6">Aanbod</a>
       <a href="over-mij.html" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Over mij</a>
       <a href="ademverbond.html" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Ademverbond</a>
-      <a href="contact.html" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Contact</a>
+      <a ref="{{ contactRef }}" href="contact.html" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Contact</a>
       <a href="contact.html" style="display: {{ navCtaDisplay }}; padding: 11px 22px; border-radius: 999px; background: #C6645F; color: #F7F1E8; font-family: 'Outfit', sans-serif; font-size: 14px; letter-spacing: .02em; transition: transform .4s cubic-bezier(.2,.8,.2,1), background .4s ease;" style-hover="transform: translateY(-2px); background: #A94F4B; color: #F7F1E8">Plan een sessie</a>
       <button onClick="{{ toggleMenu }}" aria-label="Menu" style="display: {{ burgerDisplay }}; flex-direction: column; gap: 5px; padding: 10px; border: 0; background: transparent; cursor: pointer;">
         <span style="display: block; width: 24px; height: 1.5px; background: {{ navColor }};"></span>
@@ -73,7 +73,9 @@
           <p style="animation: bwRise 1.4s cubic-bezier(.2,.8,.2,1) .15s both; margin: 0 0 clamp(14px, 2vw, 22px); font-family: 'Outfit', sans-serif; font-size: clamp(11px, 1.2vw, 13px); letter-spacing: .34em; text-transform: uppercase; color: #E1CBA5;">Ademwerk · kruiden · reiki</p>
           <h1 style="animation: bwRise 1.5s cubic-bezier(.2,.8,.2,1) .3s both; margin: 0; font-family: 'Outfit', sans-serif; font-weight: 200; font-size: clamp(32px, 5.6vw, 78px); line-height: 1; letter-spacing: .10em; text-transform: uppercase; color: #F7F1E8;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #FFD9C2; vertical-align: .27em; margin: 0 .12em;"></span>wonder</h1>
         </div>
-        <p style="animation: bwRise 1.5s cubic-bezier(.2,.8,.2,1) .5s both; flex: 1 1 100%; margin: clamp(18px, 2.5vw, 30px) 0 0; padding-right: {{ poemRight }}; text-align: right; font-family: 'Open Sans', sans-serif; font-weight: 300; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55; color: #D9C3B4;">Be<br>Wonder<br>Kijk<br>omhoog</p>
+        <div ref="{{ heroPoemRef }}" style="flex: 1 1 100%; margin: clamp(18px, 2.5vw, 30px) 0 0;">
+          <p style="animation: bwRise 1.5s cubic-bezier(.2,.8,.2,1) .5s both; display: inline-block; margin: 0; text-align: left; font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(20px, 2vw, 26px); line-height: 1.35; letter-spacing: .01em; color: #F3E8DD;">Be<br>Wonder<br>Kijk<br>omhoog</p>
+        </div>
       </div>
 
     </section>
@@ -335,6 +337,8 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     this.canvasRef = React.createRef();
+    this.contactRef = React.createRef();
+    this.heroPoemRef = React.createRef();
     this.welkomRef = React.createRef();
     this.padRef = React.createRef();
   }
@@ -361,8 +365,22 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
-    this.onResize = () => this.setState({ isMobile: window.innerWidth < 700 });
+    // Zet 'Be Wonder Kijk omhoog' recht onder het tabblad Contact (op de telefoon: tegen de rechterkant).
+    this.alignHeroPoem = () => {
+      const box = this.heroPoemRef.current, c = this.contactRef.current;
+      if (!box || !box.firstElementChild) return;
+      const b = box.getBoundingClientRect();
+      const cr = c ? c.getBoundingClientRect() : null;
+      const left = cr && cr.width > 0 ? cr.left - b.left : b.width - box.firstElementChild.offsetWidth;
+      box.style.paddingLeft = Math.max(0, Math.round(left)) + 'px';
+    };
+    this.onResize = () => {
+      this.setState({ isMobile: window.innerWidth < 700 });
+      requestAnimationFrame(this.alignHeroPoem);
+    };
     this.onResize();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => this.alignHeroPoem());
+    setTimeout(this.alignHeroPoem, 600);
     window.addEventListener('resize', this.onResize);
     this.onScroll = () => {
       const s = window.scrollY > Math.max(120, window.innerHeight * 0.7);
@@ -610,12 +628,13 @@ class Component extends DCLogic {
       navItemDisplay: isMobile ? 'none' : 'inline-block',
       navCtaDisplay: isMobile || window.innerWidth < 900 ? 'none' : 'inline-block',
       burgerDisplay: isMobile ? 'flex' : 'none',
-      poemRight: isMobile || window.innerWidth < 900 ? '0' : 'calc(150px + clamp(18px, 3vw, 40px))',
       menuOpen: this.state.menuOpen,
       toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
       closeMenu: () => this.setState({ menuOpen: false }),
       canvasRef: this.canvasRef,
       welkomRef: this.welkomRef,
+      contactRef: this.contactRef,
+      heroPoemRef: this.heroPoemRef,
       padRef: this.padRef,
       events: (() => {
         const A = window.BW_AGENDA || {};
