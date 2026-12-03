@@ -71,6 +71,13 @@ def main() -> None:
 
     for naam in VASTE_BESTANDEN:
         shutil.copy2(os.path.join(bron, naam), os.path.join(site, naam))
+    # Op de live site is een fotovak nooit bewerkbaar: de gestippelde rand
+    # (alleen bedoeld als hulplijn in de editor) mag dus ook tijdens het laden niet verschijnen.
+    pad = os.path.join(site, "image-slot.js")
+    js = open(pad, encoding="utf-8").read()
+    if ".ring{display:none;" not in js:
+        js = js.replace(".ring{position:absolute;", ".ring{display:none;position:absolute;", 1)
+        open(pad, "w", encoding="utf-8").write(js)
 
     if not os.path.exists(os.path.join(site, "agenda.js")):
         shutil.copy2(os.path.join(bron, "agenda.js"), os.path.join(site, "agenda.js"))
