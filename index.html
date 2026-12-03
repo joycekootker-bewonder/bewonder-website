@@ -42,11 +42,11 @@
     <a href="#top" style="font-family: 'Outfit', sans-serif; font-weight: 300; font-size: clamp(15px, 1.5vw, 18px); letter-spacing: .16em; text-transform: uppercase; color: {{ navColor }}; transition: color .5s ease;">be<span style="display: inline-block; width: .15em; height: .15em; border-radius: 50%; background: #C6645F; vertical-align: .27em; margin: 0 .1em;"></span>wonder</a>
 
     <nav style="display: flex; align-items: center; gap: clamp(18px, 3vw, 40px);">
-      <a href="#aanbod" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }}; transition: opacity .3s ease;" style-hover="opacity: .6">Aanbod</a>
-      <a href="#over-mij" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Over mij</a>
+      <a href="aanbod.html" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }}; transition: opacity .3s ease;" style-hover="opacity: .6">Aanbod</a>
+      <a href="over-mij.html" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Over mij</a>
       <a href="ademverbond.html" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Ademverbond</a>
-      <a href="#contact" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Contact</a>
-      <a href="#contact" style="display: {{ navCtaDisplay }}; padding: 11px 22px; border-radius: 999px; background: #C6645F; color: #F7F1E8; font-family: 'Outfit', sans-serif; font-size: 14px; letter-spacing: .02em; transition: transform .4s cubic-bezier(.2,.8,.2,1), background .4s ease;" style-hover="transform: translateY(-2px); background: #A94F4B; color: #F7F1E8">Plan een sessie</a>
+      <a href="contact.html" style="display: {{ navItemDisplay }}; font-family: 'Outfit', sans-serif; font-size: 15px; letter-spacing: .02em; color: {{ navColor }};" style-hover="opacity: .6">Contact</a>
+      <a href="contact.html" style="display: {{ navCtaDisplay }}; padding: 11px 22px; border-radius: 999px; background: #C6645F; color: #F7F1E8; font-family: 'Outfit', sans-serif; font-size: 14px; letter-spacing: .02em; transition: transform .4s cubic-bezier(.2,.8,.2,1), background .4s ease;" style-hover="transform: translateY(-2px); background: #A94F4B; color: #F7F1E8">Plan een sessie</a>
       <button onClick="{{ toggleMenu }}" aria-label="Menu" style="display: {{ burgerDisplay }}; flex-direction: column; gap: 5px; padding: 10px; border: 0; background: transparent; cursor: pointer;">
         <span style="display: block; width: 24px; height: 1.5px; background: {{ navColor }};"></span>
         <span style="display: block; width: 24px; height: 1.5px; background: {{ navColor }};"></span>
@@ -57,10 +57,10 @@
   <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
     <div style="position: fixed; inset: 0; z-index: 130; display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 0 32px; background: #4A322A;">
       <button onClick="{{ toggleMenu }}" aria-label="Sluiten" style="position: absolute; top: 24px; right: 24px; border: 0; background: transparent; color: #F3E8DD; font-size: 30px; line-height: 1; cursor: pointer;">×</button>
-      <a href="#aanbod" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #F3E8DD; padding: 10px 0;">Aanbod</a>
-      <a href="#over-mij" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #F3E8DD; padding: 10px 0;">Over mij</a>
+      <a href="aanbod.html" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #F3E8DD; padding: 10px 0;">Aanbod</a>
+      <a href="over-mij.html" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #F3E8DD; padding: 10px 0;">Over mij</a>
       <a href="ademverbond.html" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #F3E8DD; padding: 10px 0;">Ademverbond</a>
-      <a href="#contact" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #C6645F; padding: 10px 0;">Contact</a>
+      <a href="contact.html" onClick="{{ closeMenu }}" style="font-family: 'Outfit', sans-serif; font-size: 40px; color: #C6645F; padding: 10px 0;">Contact</a>
     </div>
   </sc-if>
 
